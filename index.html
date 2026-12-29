@@ -46,8 +46,8 @@
       .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;
         min-height:64px;padding-top:8px;padding-bottom:8px}
       .brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--ink)}
-      .brand svg{width:32px;height:32px;flex:none;display:block}
-      .brand-name{font-size:18px;font-weight:800;letter-spacing:.01em;line-height:1.1;white-space:nowrap}
+      .brand svg{width:36px;height:36px;flex:none;display:block}
+      .brand-name{font-size:20px;font-weight:800;letter-spacing:.01em;line-height:1.1;white-space:nowrap}
       .quick-contact{flex:none;display:inline-flex;align-items:center;justify-content:center;
         min-height:44px;padding:11px 22px;border-radius:999px;background:#5b3df5;
         color:#fff;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -193,11 +193,107 @@
       .phone-foot .send{background:var(--accent);color:var(--accent-ink);border-radius:999px;
         padding:9px 16px;font-size:13.5px;font-weight:700}
 
+      /* 入口长什么样 */
+      .entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+      .entry{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px 20px 22px;display:flex;flex-direction:column}
+      .entry h3{font-size:18px;text-align:center}
+      .entry p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+      .entry p b{color:var(--ink)}
+      .mini-phone{position:relative;width:min(196px,100%);height:396px;margin:18px auto 20px;
+        background:#ededed;color:#1d1d1f;border:1.5px solid #d8d8de;border-radius:28px;
+        overflow:hidden;display:flex;flex-direction:column;flex:none;
+        box-shadow:0 10px 28px rgba(29,29,31,.10);font-size:12.5px;line-height:1.45}
+      .mini-head{position:relative;flex:none;height:44px;background:#f7f7f7;
+        border-bottom:1px solid #dedede;display:flex;align-items:center;justify-content:center;
+        font-size:13.5px;font-weight:700;padding:0 34px;text-align:center}
+      .mini-head::before{content:"‹";position:absolute;left:14px;top:50%;transform:translateY(-54%);
+        font-size:24px;font-weight:400;color:#333}
+      .mini-head::after{content:"···";position:absolute;right:10px;top:50%;transform:translateY(-58%);
+        font-size:14px;font-weight:800;color:#333}
+      .mini-body{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+      .mini-time{align-self:center;background:rgba(0,0,0,.10);color:#fff;font-size:10.5px;
+        border-radius:4px;padding:2px 7px}
+      .mini-msg{max-width:86%;padding:8px 10px;border-radius:8px;position:relative}
+      .mini-msg.parent{align-self:flex-end;background:#95ec69;border-top-right-radius:2px}
+      .mini-msg.ai{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+      .mini-msg.narrow{max-width:62%}
+      .mini-msg b{color:#4f46e5}
+      .mini-input{flex:none;background:#f7f7f7;border-top:1px solid #dedede;padding:9px 10px;
+        display:flex;align-items:center;gap:8px}
+      .mini-input .field{flex:1;background:#fff;border-radius:6px;padding:7px 9px;color:#9a9aa0;font-size:12px}
+      .mini-input .send{background:#07c160;color:#fff;border-radius:6px;padding:7px 10px;
+        font-size:12px;font-weight:700}
+      .mini-article{background:#fff;border-radius:10px;padding:14px 13px}
+      .mini-article .cover{height:54px;border-radius:8px;background:var(--accent-soft);
+        color:var(--accent);display:flex;align-items:center;justify-content:center;
+        font-size:17px;font-weight:800;letter-spacing:.04em;margin-bottom:12px}
+      .mini-article .line{height:8px;border-radius:4px;background:#e4e4e8;margin-bottom:8px}
+      .mini-article .line.short{width:62%}
+      .mini-menu{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr;background:#f7f7f7;
+        border-top:1px solid #dedede}
+      .mini-menu span{position:relative;padding:13px 2px;text-align:center;font-size:12px;color:#333}
+      .mini-menu span + span{border-left:1px solid #dedede}
+      .mini-menu span.on{color:var(--accent);font-weight:800;background:var(--accent-soft)}
+      .mini-menu span.on::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;
+        border:2px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);opacity:.55}
+      .mini-search{background:#fff;border-radius:999px;padding:8px 12px;color:#9a9aa0;font-size:12px}
+      .mini-course{background:#fff;border-radius:10px;padding:12px 13px}
+      .mini-course b{display:block;font-size:13.5px;margin-bottom:3px}
+      .mini-course span{color:#8a8a91;font-size:11px;white-space:nowrap}
+      .mini-course .price-line{color:#e64340;font-weight:800;font-size:14px;margin-top:6px}
+      .mini-service{position:absolute;right:14px;bottom:20px;width:58px;height:58px;border-radius:50%;
+        background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:2px;font-size:10.5px;font-weight:700;
+        box-shadow:0 8px 20px rgba(79,70,229,.38)}
+      .headset{position:relative;width:19px;height:12px;border:2.5px solid #fff;border-bottom:none;
+        border-radius:12px 12px 0 0}
+      .headset::before,.headset::after{content:"";position:absolute;bottom:-5px;width:5px;height:8px;
+        background:#fff;border-radius:2px}
+      .headset::before{left:-4px}
+      .headset::after{right:-4px}
+      .mini-poster{background:#fff;border-radius:10px;padding:14px 12px 11px;text-align:center}
+      .mini-poster b{display:block;font-size:14px;margin-bottom:10px;white-space:nowrap}
+      .mini-qr{position:relative;width:80px;height:80px;margin:0 auto 8px;background:#fff;
+        border:5px solid #fff;outline:1px solid #e0e0e5;
+        background-image:repeating-conic-gradient(#1d1d1f 0% 25%,#ffffff 0% 50%);
+        background-size:15px 15px}
+      .mini-qr::before,.mini-qr::after,.mini-qr i{content:"";position:absolute;width:19px;height:19px;
+        background:#fff;border:5px solid #1d1d1f}
+      .mini-qr::before{left:3px;top:3px}
+      .mini-qr::after{left:3px;bottom:3px}
+      .mini-qr i{right:3px;top:3px}
+      .mini-poster span{color:#9a9aa0;font-size:10.5px}
+      .mini-arrow{align-self:center;color:var(--accent);font-size:18px;font-weight:800;line-height:1}
+
       /* 怎么做 */
       .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
       .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
       .step .num{font-size:34px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:14px}
       .step p{margin:0;font-size:14.5px;color:var(--muted)}
+
+      /* 交付清单 */
+      .deliver-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+      .deliver-legend span{font-size:13.5px;font-weight:600;border-radius:999px;padding:6px 14px}
+      .scope-both{background:var(--good-soft);color:var(--good)}
+      .scope-pick{background:var(--accent-soft);color:var(--accent)}
+      .scope-full{background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+      .deliver-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+      .deliver{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+      .deliver-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+      .deliver-head .icon{margin-bottom:0;flex:none}
+      .deliver-head h3{margin:0;font-size:20px}
+      .deliver-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+      .deliver ul{margin:14px 0 0;padding:0;list-style:none}
+      .deliver li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+      .deliver li::before{content:"✓";color:var(--accent);font-weight:800;flex:none;margin-top:1px}
+      .deliver .item{flex:1;min-width:0}
+      .deliver .item b{display:block;font-size:15.5px;line-height:1.45}
+      .deliver .item span{display:block;font-size:14px;color:var(--muted);line-height:1.6;margin-top:2px}
+      .deliver .scope{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;margin-top:2px;white-space:nowrap}
+      .deliver-line{margin-top:26px;background:var(--accent-soft);border-radius:var(--radius);
+        padding:26px 28px;font-size:clamp(16px,2.4vw,19px);font-weight:700;line-height:1.65;text-align:center}
+      .deliver-line .dim{color:var(--muted);font-weight:600}
 
       /* 价格 */
       .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;align-items:stretch}
@@ -258,8 +354,10 @@
         .stage:nth-child(6){border-radius:0 0 var(--radius) 0}
         .stage .arrow{display:none}
         .grid{grid-template-columns:1fr 1fr}
+        .entry-grid{grid-template-columns:1fr 1fr}
         .demo-layout{grid-template-columns:1fr;gap:26px}
         .steps{grid-template-columns:1fr 1fr}
+        .deliver-grid{grid-template-columns:1fr}
         .prices{grid-template-columns:1fr}
       }
       @media (max-width:560px){
@@ -271,6 +369,12 @@
         .brand-name{font-size:18px}
         .quick-contact{padding:9px 16px;font-size:14px}
         .grid,.steps{grid-template-columns:1fr}
+        .entry-grid{grid-template-columns:1fr}
+        .entry{padding:24px 22px}
+        .deliver{padding:24px 20px}
+        .deliver li{flex-wrap:wrap}
+        .deliver .item{flex:1 1 calc(100% - 32px)}
+        .deliver .scope{margin-left:26px}
         .compare-head{display:none}
         .compare-row{grid-template-columns:1fr}
         .compare-row .dim{padding:18px 20px 4px}
@@ -295,7 +399,7 @@
       <div class="wrap topbar-inner">
         <a class="brand" href="#" aria-label="定制开发，回到顶部">
           <svg viewBox="0 0 36 36" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="#4f46e5"/>
+            <rect width="36" height="36" rx="10" fill="#5b3df5"/>
             <path d="M18 8.5C19 14 22 17 27.5 18 22 19 19 22 18 27.5 17 22 14 19 8.5 18 14 17 17 14 18 8.5Z" fill="#fff"/>
           </svg>
           <span class="brand-name">定制开发</span>
@@ -482,6 +586,78 @@
         </div>
       </section>
 
+      <!-- 入口长什么样 -->
+      <section id="entries">
+        <h2>不用装 App，家长在微信里就能用</h2>
+        <p class="lead">入口还是你原来那些，不用换、不用新装。家长照常用熟悉的方式进来，只是后面回话的，从人工或固定菜单，换成了懂你课程的 AI——聊到留资，线索自动进你的后台。</p>
+        <div class="entry-grid">
+          <article class="entry">
+            <h3>公众号对话框</h3>
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-head">你的机构公众号</div>
+              <div class="mini-body">
+                <span class="mini-time">晚上 9:42</span>
+                <div class="mini-msg parent">课程多少钱？</div>
+                <div class="mini-msg ai">您好，基础班 <b>3,980 元一期</b>，晚班 19:30–21:00。先免费试听一节？</div>
+                <div class="mini-msg parent">零基础，怕跟不上</div>
+                <div class="mini-msg ai">基础班就是为零基础开的，留个微信，我帮您约试听。</div>
+              </div>
+              <div class="mini-input"><span class="field">发消息…</span><span class="send">发送</span></div>
+            </div>
+            <p>家长关注你的公众号，<b>直接在对话框里发消息</b>，就像平时给公众号查快递。AI 在里面秒回价格、试听和校区，不用先关注别的、不用下 App。</p>
+          </article>
+          <article class="entry">
+            <h3>公众号底部菜单</h3>
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-head">你的机构公众号</div>
+              <div class="mini-body">
+                <div class="mini-article">
+                  <div class="cover">寒假班招生中</div>
+                  <div class="line"></div>
+                  <div class="line"></div>
+                  <div class="line short"></div>
+                </div>
+                <div class="mini-msg ai">想了解课程，点下面「课程咨询」就能直接问我。</div>
+                <div class="mini-course"><b>本周六免费试听课</b><span>成人英语 · 名额有限</span></div>
+              </div>
+              <div class="mini-menu"><span class="on">课程咨询</span><span>口语陪练</span><span>我的课表</span></div>
+            </div>
+            <p>公众号页面最下面那排按钮，家长<b>点「课程咨询」就进聊天</b>，点「口语陪练」打开练习页。菜单还是你原来的菜单，后面接的是 AI。</p>
+          </article>
+          <article class="entry">
+            <h3>小程序客服按钮</h3>
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-head">你的机构小程序</div>
+              <div class="mini-body">
+                <div class="mini-search">搜索课程</div>
+                <div class="mini-course"><b>成人英语基础班</b><span>晚班 · 零基础 · 免费试听</span><div class="price-line">¥3,980 / 期</div></div>
+                <div class="mini-course"><b>少儿口语提升班</b><span>周末班 · 小班 · 免费试听</span><div class="price-line">¥4,680 / 期</div></div>
+                <div class="mini-msg ai narrow">免费试听剩 6 个名额，点客服约 →</div>
+              </div>
+              <div class="mini-service"><span class="headset"></span>客服</div>
+            </div>
+            <p>家长在你的小程序里看课程，<b>右下角耳机按钮点开就是聊天窗</b>，问价、约试听当场聊。就是电商小程序里你点过的那种客服按钮。</p>
+          </article>
+          <article class="entry">
+            <h3>扫码进聊天</h3>
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-head">微信扫一扫</div>
+              <div class="mini-body">
+                <div class="mini-poster">
+                  <b>免费试听 · 扫码咨询</b>
+                  <div class="mini-qr"><i></i></div>
+                  <span>宣传单 / 朋友圈二维码（示意）</span>
+                </div>
+                <span class="mini-arrow">↓</span>
+                <div class="mini-msg ai">您好，想了解哪门课程？我把价格和试听时间发您。</div>
+              </div>
+              <div class="mini-input"><span class="field">发消息…</span><span class="send">发送</span></div>
+            </div>
+            <p>二维码印在宣传单上、发在朋友圈和抖音主页，家长<b>扫码直接进聊天窗</b>，不用先关注公众号。AI 接住第一句，聊到节点引导留微信。</p>
+          </article>
+        </div>
+      </section>
+
       <!-- 怎么做 -->
       <section id="how">
         <h2>怎么做：四步，先看效果再付尾款</h2>
@@ -507,6 +683,70 @@
             <h3>正式上线</h3>
             <p>试用有效果再付尾款上线。话术和课程资料随时能改，改完立刻生效，不用等排期。</p>
           </div>
+        </div>
+      </section>
+
+      <!-- 交付清单 -->
+      <section id="deliver">
+        <h2>最后交付到你手里的，是这些东西</h2>
+        <p class="lead">不是发你一个账号、丢一份说明书让你自己摸索。学员家长、老师、老板各拿到什么，下面一件件写清。<b style="color:var(--ink)">不用装 App，微信里点开就能用；线索和学员数据在你自己的后台，不在我们手里。</b></p>
+        <div class="deliver-legend" aria-label="包含范围说明">
+          <span class="scope-both">单场景、全套都含</span>
+          <span class="scope-pick">选这个场景就含</span>
+          <span class="scope-full">全套才全有</span>
+        </div>
+        <div class="deliver-grid">
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg></div>
+              <div><h3>学员和家长用的</h3><p>在微信里用，不用下载任何东西</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>微信里的入口</b><span>挂在你现有的公众号、小程序或网站聊天框上，家长点开就能聊，学员点开就能练。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>招生客服</b><span>24 小时答价格、试听、校区，聊到节点引导留微信，半夜也不漏单。</span></div><span class="scope scope-pick">选它就含</span></li>
+              <li><div class="item"><b>答疑助教</b><span>学员课后拍照提问，AI 不直接给答案，一步步引导他自己想通。</span></div><span class="scope scope-pick">选它就含</span></li>
+              <li><div class="item"><b>口语陪练</b><span>小程序里按住说话，英文陪聊、当场纠错、发音流利度打分。</span></div><span class="scope scope-pick">选它就含</span></li>
+            </ul>
+          </article>
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
+              <div><h3>老师用的</h3><p>网页后台，电脑上打开就能干活</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>作业批改后台</b><span>批量上传作文照片或文档，AI 先逐篇批完点评，老师复核改两句，一键发给学员。</span></div><span class="scope scope-pick">选它就含</span></li>
+              <li><div class="item"><b>备课出题工具</b><span>给个知识点，生成教案和分层题目，基础题、提高题分开出，改一改就能用。</span></div><span class="scope scope-full">全套含</span></li>
+            </ul>
+          </article>
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+              <div><h3>老板用的：管理后台</h3><p>手机浏览器打开，随时看、随时改</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>线索名单</b><span>谁留了微信、问了什么课程、约没约试听，一条条列好，销售照着跟进。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>对话记录</b><span>AI 和家长聊了什么全能查，答得对不对、家长关心什么，你心里有数。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>学情数据</b><span>作业、错题、口语练习汇总成学习报告，续费时拿得出东西给家长看。</span></div><span class="scope scope-full">全套含</span></li>
+              <li><div class="item"><b>话术和课程资料自己能改</b><span>价格变了、活动换了，后台改完立刻生效，不用等我们排期，更不用提工单。</span></div><span class="scope scope-both">都含</span></li>
+            </ul>
+          </article>
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 15.5c1.4.7 2.3 2 2.7 4"/></svg></div>
+              <div><h3>服务：不只是软件，还有人</h3><p>上海本地，一对一陪跑</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>上门调研配置</b><span>到你校区当面聊，看招生老师实际怎么接待、家长最常问什么，再决定 AI 怎么接。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>按你的资料调知识库和话术</b><span>课程、价格、试听政策、招生话术，照你机构的来调，AI 只照你的资料回答。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>培训招生老师使用</b><span>怎么看线索、怎么跟进、什么时候转人工，手把手教到会用为止。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>上线后一对一响应</b><span>出问题微信直连本人，小时级响应，不走工单、不转外包客服。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>每月复盘</b><span>这个月接了多少咨询、留了多少线索、话术哪句该改，每月一起过一遍。</span></div><span class="scope scope-full">全套含</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="deliver-line">
+          一句话：<span class="dim">学员家长在微信里用，老师在网页后台用，老板手机打开后台看数据。</span><br />
+          不用装 App，不用换你现有的系统，数据在你自己后台。
         </div>
       </section>
 
