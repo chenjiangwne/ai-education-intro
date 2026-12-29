@@ -12,7 +12,7 @@
         --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e3e8;
         --accent:#4f46e5; --accent-ink:#ffffff; --accent-soft:#eef0ff;
         --bubble-me:#4f46e5; --bubble-ai:#f0f0f3;
-        --good:#1a7f4b; --good-soft:#e7f6ee;
+        --good:#1a7f4b; --good-soft:#e7f6ee; --warn-bg:#fdf0e2; --warn-ink:#8a4b0f;
         --shadow:0 18px 50px rgba(29,29,31,.10);
         --radius:20px;
       }
@@ -22,7 +22,7 @@
           --ink:#f5f5f7; --muted:#a1a1aa; --line:#2c2c34;
           --accent:#818cf8; --accent-ink:#14142b; --accent-soft:#23233a;
           --bubble-me:#4f46e5; --bubble-ai:#26262e;
-          --good:#4ade80; --good-soft:#16301f;
+          --good:#4ade80; --good-soft:#16301f; --warn-bg:#33240f; --warn-ink:#f2c184;
           --shadow:0 18px 50px rgba(0,0,0,.45);
         }
       }
@@ -92,6 +92,185 @@
         padding:26px 28px;font-size:clamp(17px,2.6vw,21px);font-weight:700;line-height:1.55;text-align:center}
       .positioning .dim{color:var(--muted);font-weight:600}
 
+      /* 赛道导航 */
+      .tracks-nav{margin-top:36px}
+      .tracks-nav .label{display:block;font-size:15px;font-weight:800;margin-bottom:12px}
+      .tracks-nav .label span{color:var(--muted);font-weight:600}
+      .tracks-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+      .tracks-row a{display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+        border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;
+        padding:12px 22px;font-size:16.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+      .tracks-row a i{font-style:normal;font-size:13px}
+
+      /* 赛道板块 */
+      .track{scroll-margin-top:78px;padding-top:44px}
+      .track-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+        padding:38px 38px 34px;display:grid;grid-template-columns:1fr 360px;gap:44px;align-items:start}
+      .track-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+      .track-head .icon{width:54px;height:54px;border-radius:16px;margin-bottom:0;flex:none}
+      .track-head .icon svg{width:28px;height:28px}
+      .track-head h2{margin:0}
+      .track-head p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+      .track h3.sub{font-size:16px;margin:26px 0 10px}
+      .track .leak{color:var(--muted);font-size:15.5px;margin:14px 0 0}
+      .track .leak b{color:var(--ink)}
+      .seg-list{margin:0;padding:0;list-style:none}
+      .seg-list li{display:grid;grid-template-columns:96px 1fr;gap:14px;
+        padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+      .seg-list .seg-name{color:var(--accent);font-weight:800;font-size:14.5px;padding-top:1px}
+      .seg-list b{color:var(--ink)}
+      .deliver-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+      .deliver-chips li{background:var(--accent-soft);color:var(--accent);font-size:13.5px;
+        font-weight:700;border-radius:999px;padding:7px 14px}
+      .track .close{margin:24px 0 0;font-size:16px;font-weight:700}
+      .track .close span{color:var(--muted);font-weight:600}
+      .track-demo{min-width:0}
+      .track-demo .demo-tag{text-align:center;font-size:14px;font-weight:800;margin:0 0 12px}
+      .track-demo .demo-tag span{color:var(--muted);font-weight:600}
+      .demo-tabs{display:flex;gap:8px;max-width:360px;margin:0 auto 12px}
+      .demo-tabs button{flex:1;min-height:44px;padding:9px 4px;border-radius:999px;
+        border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
+        font-size:14.5px;font-weight:700;white-space:nowrap}
+      .demo-tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      .track-demo .phone{max-width:360px}
+      .track-demo .phone-screen{height:540px}
+      .track-demo .replay{display:block;margin:16px auto 0}
+      @media (max-width:900px){
+        .track-card{grid-template-columns:1fr;gap:30px;padding:30px 24px 28px}
+      }
+      @media (max-width:560px){
+        .tracks-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;
+          margin:0 -20px;padding:2px 20px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+        .tracks-row::-webkit-scrollbar{display:none}
+        .track-card{padding:26px 20px 24px;border-radius:24px}
+        .seg-list li{grid-template-columns:82px 1fr;gap:10px}
+        .track-demo .phone-screen{height:520px}
+      }
+
+      /* 可交互演示 Agent 工作台 */
+      .agent-section{scroll-margin-top:78px}
+      .agent-section .pill{margin-bottom:14px}
+      .ag-try{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+      .ag-try span{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+        padding:8px 14px;font-size:13.5px;color:var(--muted)}
+      .ag-try b{color:var(--accent)}
+      .ag-shell{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+        box-shadow:var(--shadow);overflow:hidden}
+      .ag-topbar{display:flex;align-items:center;gap:10px;padding:14px 20px;
+        border-bottom:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+      .ag-dots{display:flex;gap:6px}
+      .ag-dots i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+      .ag-dots i:first-child{background:#ff5f57}.ag-dots i:nth-child(2){background:#febc2e}
+      .ag-dots i:nth-child(3){background:#28c840}
+      .ag-topbar b{font-size:15.5px}
+      .ag-topbar .ag-status{margin-left:auto;font-size:13px;color:var(--good);font-weight:700;white-space:nowrap}
+      .ag-topbar .ag-mode{font-size:12.5px;color:var(--accent);background:var(--accent-soft);
+        border-radius:999px;padding:3px 10px;font-weight:700}
+      .ag-embed{grid-column:1/-1;min-width:0;margin-top:6px}
+      .ag-embed-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+      .ag-embed-head h3{font-size:20px;margin:0}
+      .ag-embed-head p{margin:0;color:var(--muted);font-size:14px}
+      .ag-embed-head .live{color:var(--accent);background:var(--accent-soft);font-size:12.5px;
+        font-weight:800;border-radius:999px;padding:4px 11px}
+      .ag-main{display:grid;grid-template-columns:1fr 380px;gap:0;padding:16px 20px 20px}
+      .ag-chatpane{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);
+        border-radius:20px;overflow:hidden;background:var(--bg)}
+      .ag-chathead{display:flex;align-items:center;gap:10px;background:var(--surface);
+        border-bottom:1px solid var(--line);padding:12px 16px}
+      .ag-chathead b{font-size:15px;display:block;line-height:1.3}
+      .ag-chathead span{font-size:12px;color:var(--good)}
+      .ag-reset{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--accent);
+        border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;min-height:40px}
+      .ag-chat{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;
+        height:430px;min-height:430px}
+      .ag-msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.6;
+        white-space:pre-line;word-break:break-word}
+      .ag-msg.ai{background:var(--bubble-ai);color:var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
+      .ag-msg.me{background:var(--bubble-me);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+      .ag-msg.sys{align-self:center;background:transparent;color:var(--muted);font-size:12.5px;padding:2px 8px;text-align:center}
+      .ag-intent{align-self:flex-start;font-size:11.5px;color:var(--muted);margin:-4px 0 2px 6px}
+      .ag-intent b{color:var(--accent);font-weight:700}
+      .ag-intent.guard b{color:#c2410c}
+      .ag-card{align-self:stretch;max-width:100%;background:var(--surface);border:1px solid var(--line);
+        border-radius:16px;padding:14px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+      .ag-card h4{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+      .ag-card .ok{color:var(--good);font-weight:800}
+      .ag-card.transfer{border-color:#f2c184;background:var(--warn-bg);color:var(--warn-ink)}
+      .ag-card.transfer h4{color:var(--warn-ink)}
+      .ag-typing{align-self:flex-start;background:var(--bubble-ai);border-radius:18px;
+        border-bottom-left-radius:6px;padding:12px 16px;display:none;gap:5px}
+      .ag-typing.on{display:flex}
+      .ag-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+      .ag-typing i:nth-child(2){animation-delay:.18s}.ag-typing i:nth-child(3){animation-delay:.36s}
+      .ag-quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px 4px;background:var(--surface);
+        border-top:1px solid var(--line)}
+      .ag-quick button{min-height:40px;border-radius:999px;border:1.5px solid var(--accent);
+        background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:700;padding:7px 14px}
+      .ag-quick button.red{border-color:#f2c184;background:var(--warn-bg);color:var(--warn-ink)}
+      .ag-inputrow{display:flex;gap:10px;padding:12px 14px 14px;background:var(--surface)}
+      .ag-inputrow input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:999px;
+        padding:11px 18px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+      .ag-inputrow input:focus{outline:2px solid var(--accent);outline-offset:1px}
+      .ag-inputrow button{flex:none;min-height:48px;border:none;border-radius:999px;padding:11px 24px;
+        background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800}
+      .ag-side{margin-left:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+        background:var(--surface);display:flex;flex-direction:column;min-width:0}
+      .ag-side-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg)}
+      .ag-side-tabs button{flex:1;min-height:52px;border:none;background:transparent;color:var(--muted);
+        font-size:14.5px;font-weight:800;padding:10px 4px;position:relative}
+      .ag-side-tabs button.on{color:var(--accent);background:var(--surface);
+        box-shadow:inset 0 -3px 0 var(--accent)}
+      .ag-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+        border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;
+        padding:0 6px;margin-left:4px;vertical-align:2px}
+      .ag-panel{padding:16px;overflow-y:auto;height:540px}
+      .ag-panel h3{font-size:15.5px;margin:0 0 4px}
+      .ag-panel .hint{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+      .ag-kb-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+      .ag-kb-item label{display:block;font-size:14px;font-weight:800;margin-bottom:2px}
+      .ag-kb-item .note{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+      .ag-kb-price{display:flex;align-items:center;gap:8px}
+      .ag-kb-price span{font-size:13px;color:var(--muted);flex:none}
+      .ag-kb-price input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;
+        padding:8px 12px;font:inherit;font-size:15px;font-weight:700;background:var(--bg);color:var(--ink)}
+      .ag-kb-price input:focus{outline:2px solid var(--accent);outline-offset:1px}
+      .ag-kb-updated{display:none;background:var(--good-soft);color:var(--good);border-radius:12px;
+        padding:10px 14px;font-size:13.5px;font-weight:700;margin-bottom:12px;line-height:1.55}
+      .ag-kb-updated.on{display:block}
+      .ag-ask-price{width:100%;min-height:48px;border:none;border-radius:999px;background:var(--accent);
+        color:var(--accent-ink);font-size:15px;font-weight:800;margin-top:4px}
+      .ag-empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center;
+        color:var(--muted);font-size:13.5px;line-height:1.7}
+      .ag-lead{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px;font-size:13.5px}
+      .ag-lead h4{margin:0 0 5px;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .ag-lead .tag{background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;
+        border-radius:999px;padding:2px 9px}
+      .ag-lead p{margin:2px 0;color:var(--muted);line-height:1.6;word-break:break-all}
+      .ag-lead .st{color:var(--good);font-weight:800}
+      .ag-rule{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+      .ag-rule:first-of-type{border-top:none}
+      .ag-rule i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--warn-bg);
+        color:var(--warn-ink);font-style:normal;font-weight:800;font-size:13px;
+        display:flex;align-items:center;justify-content:center;margin-top:1px}
+      .ag-guard-log{margin-top:16px}
+      .ag-guard-log h3{margin-bottom:8px}
+      .ag-log-item{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;
+        padding:10px 13px;font-size:13px;line-height:1.6;margin-bottom:8px}
+      .ag-note{margin:16px 4px 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+      .ag-note b{color:var(--ink)}
+      @media (max-width:900px){
+        .ag-main{grid-template-columns:1fr;padding:14px}
+        .ag-side{margin-left:0;margin-top:14px}
+        .ag-panel{height:auto;max-height:520px}
+        .ag-chat{height:440px;min-height:440px}
+      }
+      @media (max-width:560px){
+        .ag-main{padding:12px}
+        .ag-chat{height:420px;min-height:420px}
+        .ag-topbar{padding:12px 14px}
+        .ag-inputrow button{padding:11px 18px}
+      }
+
       /* 差异化：和 SaaS 的不同 */
       .compare{margin-top:34px;background:var(--surface);border:1px solid var(--line);
         border-radius:var(--radius);overflow:hidden}
@@ -116,6 +295,30 @@
         font-weight:700;line-height:1.6}
       .diff-line .dim{color:var(--muted);font-weight:600}
 
+      /* 主流模型展示带（照工作站制作宣传页） */
+      .model-wall{text-align:center}
+      .model-wall h2{font-size:clamp(24px,3.4vw,34px)}
+      .model-wall .lead{margin:0 auto}
+      .model-marquee{overflow:hidden;border:1px solid var(--line);border-radius:18px;
+        background:var(--surface);box-shadow:var(--shadow);padding:16px 0;margin-top:30px;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+        mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+      .model-track{display:flex;gap:12px;width:max-content;padding:0 6px;
+        animation:model-scroll 36s linear infinite}
+      .model-marquee:hover .model-track{animation-play-state:paused}
+      .model-chip{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+        border:1px solid var(--line);background:var(--bg);border-radius:999px;
+        padding:9px 16px;font-weight:700;font-size:15px;color:var(--ink)}
+      .model-chip i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+      .model-chip span{font-size:12px;font-weight:600;color:var(--accent);
+        background:var(--accent-soft);border-radius:999px;padding:1px 8px}
+      @keyframes model-scroll{to{transform:translateX(calc(-50% - 6px))}}
+      @media (prefers-reduced-motion:reduce){
+        .model-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+        .model-track .dup{display:none}
+        .model-marquee{-webkit-mask-image:none;mask-image:none}
+      }
+
       /* 场景卡片 */
       .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
       .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
@@ -126,17 +329,7 @@
       .card .does{font-size:15px;margin:0}
       .card .does b{color:var(--accent)}
 
-      /* 演示区 */
-      .demo-layout{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start;margin-top:34px}
-      .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-      .tab{background:var(--surface);border:1px solid var(--line);border-radius:16px;
-        padding:14px 16px;text-align:left;color:var(--ink)}
-      .tab b{display:block;font-size:16px}
-      .tab span{font-size:13px;color:var(--muted)}
-      .tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
-      .tab[aria-selected="true"] span{color:var(--accent)}
-      .demo-desc{margin-top:22px;font-size:16px;color:var(--muted);min-height:78px}
-      .demo-desc b{color:var(--ink)}
+      /* 赛道演示手机 */
       .replay{margin-top:6px;background:transparent;border:1px solid var(--line);color:var(--accent);
         border-radius:999px;padding:10px 22px;font-weight:600;font-size:15px}
 
@@ -355,7 +548,6 @@
         .stage .arrow{display:none}
         .grid{grid-template-columns:1fr 1fr}
         .entry-grid{grid-template-columns:1fr 1fr}
-        .demo-layout{grid-template-columns:1fr;gap:26px}
         .steps{grid-template-columns:1fr 1fr}
         .deliver-grid{grid-template-columns:1fr}
         .prices{grid-template-columns:1fr}
@@ -412,23 +604,260 @@
       <!-- 头部 -->
       <header class="hero">
         <span class="pill">上海本地 · 一对一定制 · 每月只接 3 家</span>
-        <h1>AI 教育，不止招生客服<br />从获客到续费，<span class="accent">整条链子都能接</span></h1>
-        <p class="lead">半夜有人咨询没人回、老师批改作业到深夜、学员学了三年不敢开口——这些活，AI 都能先顶上。我们只服务上海本地机构，一对一上门定制：按你自己的课程、话术和招生流程做，不是买个全国统一的通用机器人回来自己摸索。</p>
+        <h1>从获客到续费，<br /><span class="accent">整条链子都能接</span></h1>
+        <p class="lead">半夜有人咨询没人回、问完价格没下文、老客户到期没人提醒续费——这些活，AI 都能先顶上。<b style="color:var(--ink)">不只做一个私信客服：获客、私信接待、私域跟进、到店成交、服务交付、续费转介绍，整条链子一段一段都能接。</b>我们只服务上海本地商家，一对一上门定制：按你自己的项目、价格、案例和话术做，不是买个全国统一的通用机器人回来自己摸索。</p>
         <div class="cta-row">
-          <a class="btn" href="#demo">先看演示</a>
+          <a class="btn" href="#track-education">先看你赛道的演示</a>
           <a class="btn ghost" href="#price">怎么做、多少钱</a>
         </div>
         <div class="hero-points">
           <span><b>24 小时</b> 接咨询不漏单</span>
           <span><b>照你的资料</b> 回答，不乱编</span>
           <span><b>先做演示版</b>，满意再上线</span>
+          <span><b>获客 → 接待 → 跟进 → 成交 → 交付 → 续费</b> 全链路</span>
         </div>
+        <nav class="tracks-nav" aria-label="按赛道跳转">
+          <span class="label">你是哪一行？<span>点进去直接看你赛道的那一块，演示也在里面。</span></span>
+          <div class="tracks-row">
+            <a href="#track-education">教育 <i>↓</i></a>
+            <a href="#track-dental">口腔 <i>↓</i></a>
+            <a href="#track-pilates">普拉提 <i>↓</i></a>
+            <a href="#track-wedding">婚庆 <i>↓</i></a>
+            <a href="#track-renovation">家装 <i>↓</i></a>
+          </div>
+        </nav>
       </header>
+
+      <!-- 按赛道分块 -->
+      <section id="tracks" style="padding-bottom:0">
+        <h2>按你的赛道看，不用通篇找</h2>
+        <p class="lead">你是哪一行，点上面标签直接跳到你那块——漏单点在哪、AI 接哪几段、交付什么，都在那一块里。每块还有你行业自己的 Agent 可交互演示：能亲自打字问它、改它知识库里的价格、留微信看线索进后台、问红线问题看它转人工；三段播放演示（咨询承接、服务交付、跟进续费）在旁边。正式做的时候，换成你自己的项目、价格、案例和话术。</p>
+      </section>
+
+      <section class="track" id="track-education">
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
+              <div><h2>教育培训</h2><p>招生 · 试听 · 课后 · 续费</p></div>
+            </div>
+            <p class="leak"><b>漏单点：</b>咨询多在晚上和周末，招生老师下班了，消息第二天回，人已经报了别家。试听完没人追、学完一期没人提醒续费，学员悄悄流失；课后答疑、批改又全压在老师身上。</p>
+            <h3 class="sub">AI 接哪几段</h3>
+            <ul class="seg-list">
+              <li><span class="seg-name">获客内容</span><span>帮你出课程案例、学员成果的<b>短视频选题和脚本</b>，评论区有人问价，自动引到私信。解决不会拍、更新断档。</span></li>
+              <li><span class="seg-name">咨询承接</span><span><b>24 小时照课程资料答</b>价格、上课时间、校区，先摸清基础和目标，聊到节点引导留微信，线索自动进后台。</span></li>
+              <li><span class="seg-name">预约试听</span><span>直接<b>约免费试听</b>，课前提醒，爽约了自动跟进改期，不让一条线索白丢。</span></li>
+              <li><span class="seg-name">教学交付</span><span>课后<b>答疑不直接给答案</b>、一步步引导想通；作业批改先出初评、老师复核；口语陪练纠错评分；学习报告定期发给家长。</span></li>
+              <li><span class="seg-name">跟进续费</span><span>试听后按意向跟进，<b>课程到期提前提醒续费</b>，老带新活动自动推送，不等学员自己想起来。</span></li>
+            </ul>
+            <h3 class="sub">交付到你手里的</h3>
+            <ul class="deliver-chips">
+              <li>微信咨询入口</li>
+              <li>试听预约与提醒</li>
+              <li>课后答疑 / 批改 / 口语陪练</li>
+              <li>线索与续费名单后台</li>
+              <li>学情报告</li>
+            </ul>
+            <p class="close">老师只管上课和谈续费，<span>接待、跟进和课后 AI 先顶上。</span></p>
+          </div>
+          <div class="track-demo" data-demo="education">
+            <p class="demo-tag">教育培训演示 <span>· 半夜问课程价，怎么接住、怎么留资</span></p>
+            <div class="phone" aria-live="polite">
+              <div class="phone-screen">
+                <div class="phone-head">
+                  <div class="avatar">教</div>
+                  <div><b>教育 · 咨询客服 · 晚 11:47</b><span>● 在线 · 秒回</span></div>
+                </div>
+                <div class="chat"><div class="typing"><i></i><i></i><i></i></div></div>
+                <div class="phone-foot"><div class="input">发消息…</div><div class="send">发送</div></div>
+              </div>
+            </div>
+            <button class="replay" type="button">↻ 重新播放这段演示</button>
+          </div>
+          <div class="ag-embed" data-agent="education"></div>
+        </div>
+      </section>
+
+      <section class="track" id="track-dental">
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 5.2C10.6 4 9.2 3.2 7.8 3.2 5.3 3.2 3.8 5.1 3.8 7.5c0 1.7.7 2.9 1.2 4.4.5 1.5.7 3.3.9 4.9.2 1.4.6 4.2 2 4.2 1.7 0 1.3-3.4 2.1-4.9.3-.6 1-1 2-1s1.7.4 2 1c.8 1.5.4 4.9 2.1 4.9 1.4 0 1.8-2.8 2-4.2.2-1.6.4-3.4.9-4.9.5-1.5 1.2-2.7 1.2-4.4 0-2.4-1.5-4.3-4-4.3-1.4 0-2.8.8-4.2 2z"/></svg></div>
+              <div><h2>口腔门诊</h2><p>种植 · 正畸 · 洗牙 · 复诊</p></div>
+            </div>
+            <p class="leak"><b>漏单点：</b>牙疼、想做种植正畸的人，先私信问价再决定去哪家，近三成咨询在夜里。前台下班了，第二天回，人已经约了别家。做完治疗没人回访、复诊没人提醒，老患者也慢慢流失。</p>
+            <h3 class="sub">AI 接哪几段</h3>
+            <ul class="seg-list">
+              <li><span class="seg-name">获客内容</span><span>种植、正畸、洗牙的<b>科普选题和脚本</b>帮你出，评论区问价的引到私信，内容先过合规红线再发。</span></li>
+              <li><span class="seg-name">咨询承接</span><span><b>24 小时照项目表答</b>洗牙、种植、正畸的大致区间，问清诉求和顾虑（怕疼、怕贵、怕用不久），引导留微信。</span></li>
+              <li><span class="seg-name">预约检查</span><span>直接<b>约到院检查</b>，发门诊地址和注意事项，提前一天提醒，爽约自动跟进改期。</span></li>
+              <li><span class="seg-name">术后交付</span><span>术前注意事项自动发，<b>术后回访、复诊和洗牙周期提醒</b>按时间走；回复说疼、肿、不舒服的，立刻转人工和医生。</span></li>
+              <li><span class="seg-name">跟进复购</span><span>问了价没到院的定期唤醒，<b>洗牙到期提醒、家人转介绍</b>活动自动推送，把老患者养住。</span></li>
+            </ul>
+            <h3 class="sub">交付到你手里的</h3>
+            <ul class="deliver-chips">
+              <li>微信咨询入口</li>
+              <li>到院检查预约</li>
+              <li>术后回访与复诊提醒</li>
+              <li>线索后台</li>
+              <li>项目价格表与话术库</li>
+            </ul>
+            <p class="close">医生只管面诊和定方案，<span>接待和回访 AI 先顶上。</span></p>
+          </div>
+          <div class="track-demo" data-demo="dental">
+            <p class="demo-tag">口腔门诊演示 <span>· 问种植价，给区间不诊断，约到院检查</span></p>
+            <div class="phone" aria-live="polite">
+              <div class="phone-screen">
+                <div class="phone-head">
+                  <div class="avatar">牙</div>
+                  <div><b>口腔 · 咨询客服 · 晚 9:36</b><span>● 在线 · 秒回</span></div>
+                </div>
+                <div class="chat"><div class="typing"><i></i><i></i><i></i></div></div>
+                <div class="phone-foot"><div class="input">发消息…</div><div class="send">发送</div></div>
+              </div>
+            </div>
+            <button class="replay" type="button">↻ 重新播放这段演示</button>
+          </div>
+          <div class="ag-embed" data-agent="dental"></div>
+        </div>
+      </section>
+
+      <section class="track" id="track-pilates">
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><circle cx="15" cy="4.8" r="2.3"/><path d="M12.5 8.5 8 12l-3.5 1M12.5 8.5l3 3.5 3.5 1M8 12l1 4.5L6.5 20M9 16.5h6l2 3.5"/></svg></div>
+              <div><h2>普拉提馆</h2><p>体验课 · 私教 · 年卡续卡</p></div>
+            </div>
+            <p class="leak"><b>漏单点：</b>跟教育最像——教练在上课没空回私信，客户问完价格和时段没下文。年卡上万，漏掉一个体验课客户，漏的是一整年的钱。体验完没人追着谈卡、卡到期没人提醒，续卡全靠客户自觉。</p>
+            <h3 class="sub">AI 接哪几段</h3>
+            <ul class="seg-list">
+              <li><span class="seg-name">获客内容</span><span>体态、肩颈、产后恢复的<b>内容选题和脚本</b>帮你出，体验课活动海报和文案批量生成，评论引到私信。</span></li>
+              <li><span class="seg-name">咨询承接</span><span><b>照课表答课程、时段和价格</b>，问清目标和基础（肩颈、体态、减脂），推荐合适的体验课，引导留微信。</span></li>
+              <li><span class="seg-name">预约体验</span><span>直接<b>约体验课时间</b>，课前提醒穿什么、带什么，临时有事自动改期。</span></li>
+              <li><span class="seg-name">课后交付</span><span><b>课后打卡、动作要点提醒</b>自动发，阶段体态记录提醒教练复盘，让客户感受到变化，才愿意续卡。</span></li>
+              <li><span class="seg-name">跟进续卡</span><span>体验后按意向跟进谈卡，<b>剩余课时和到期时间提前提醒续卡</b>，老带新活动自动推送。</span></li>
+            </ul>
+            <h3 class="sub">交付到你手里的</h3>
+            <ul class="deliver-chips">
+              <li>微信咨询入口</li>
+              <li>体验课预约与提醒</li>
+              <li>课后打卡提醒</li>
+              <li>续卡名单后台</li>
+              <li>课表价格答疑</li>
+            </ul>
+            <p class="close">教练只管上课和谈卡，<span>约课和跟进 AI 先顶上。</span></p>
+          </div>
+          <div class="track-demo" data-demo="pilates">
+            <p class="demo-tag">普拉提馆演示 <span>· 教练在上课，私信问体验课怎么接</span></p>
+            <div class="phone" aria-live="polite">
+              <div class="phone-screen">
+                <div class="phone-head">
+                  <div class="avatar">普</div>
+                  <div><b>普拉提 · 咨询客服 · 晚 8:15</b><span>● 在线 · 秒回</span></div>
+                </div>
+                <div class="chat"><div class="typing"><i></i><i></i><i></i></div></div>
+                <div class="phone-foot"><div class="input">发消息…</div><div class="send">发送</div></div>
+              </div>
+            </div>
+            <button class="replay" type="button">↻ 重新播放这段演示</button>
+          </div>
+          <div class="ag-embed" data-agent="pilates"></div>
+        </div>
+      </section>
+
+      <section class="track" id="track-wedding">
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.2 6H9.8z"/><circle cx="9" cy="14.5" r="5.2"/><circle cx="15" cy="14.5" r="5.2"/></svg></div>
+              <div><h2>婚庆</h2><p>婚礼策划 · 档期 · 套餐 · 面谈</p></div>
+            </div>
+            <p class="leak"><b>漏单点：</b>新人半夜刷到你的案例，先问档期和套餐。回复慢半小时，他就去问下一家了——一辈子一次的生意，没有下次再来。婚期还远的没人养着，等他真要订的时候，早把你忘了。</p>
+            <h3 class="sub">AI 接哪几段</h3>
+            <ul class="seg-list">
+              <li><span class="seg-name">获客内容</span><span><b>真实案例的短视频和图文脚本</b>帮你出，按风格、桌数、预算整理成案例库，评论问价的引到私信。</span></li>
+              <li><span class="seg-name">咨询承接</span><span><b>先问婚期、桌数、预算、酒店</b>，查档期、给套餐区间，按他的桌数和预算发你自己的真实案例，引导留微信。</span></li>
+              <li><span class="seg-name">预约面谈</span><span>聊顺了直接<b>约面谈看场地</b>，策划师提前备好他喜欢的那套方案，面谈前自动提醒。</span></li>
+              <li><span class="seg-name">筹备交付</span><span>签单后<b>筹备节点清单和提醒</b>按婚期倒排自动发：定四大、试妆、流程确认，关键事项人工确认后再发。</span></li>
+              <li><span class="seg-name">长周期跟进</span><span>婚期还远的<b>定期发新案例养着不凉</b>，未签的按节点跟进；婚后转介绍、纪念日活动自动推送。</span></li>
+            </ul>
+            <h3 class="sub">交付到你手里的</h3>
+            <ul class="deliver-chips">
+              <li>微信咨询入口</li>
+              <li>案例库按预算发送</li>
+              <li>面谈预约与提醒</li>
+              <li>筹备节点提醒</li>
+              <li>意向后台（婚期 / 桌数 / 预算）</li>
+            </ul>
+            <p class="close">策划师只管面谈成交，<span>筛选和养客 AI 先顶上。</span></p>
+          </div>
+          <div class="track-demo" data-demo="wedding">
+            <p class="demo-tag">婚庆演示 <span>· 半夜问档期，先问婚期、发案例、约面谈</span></p>
+            <div class="phone" aria-live="polite">
+              <div class="phone-screen">
+                <div class="phone-head">
+                  <div class="avatar">婚</div>
+                  <div><b>婚庆 · 咨询客服 · 晚 10:52</b><span>● 在线 · 秒回</span></div>
+                </div>
+                <div class="chat"><div class="typing"><i></i><i></i><i></i></div></div>
+                <div class="phone-foot"><div class="input">发消息…</div><div class="send">发送</div></div>
+              </div>
+            </div>
+            <button class="replay" type="button">↻ 重新播放这段演示</button>
+          </div>
+          <div class="ag-embed" data-agent="wedding"></div>
+        </div>
+      </section>
+
+      <section class="track" id="track-renovation">
+        <div class="track-card">
+          <div>
+            <div class="track-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></svg></div>
+              <div><h2>家装 / 设计工作室</h2><p>量房 · 报价 · 签单 · 施工</p></div>
+            </div>
+            <p class="leak"><b>漏单点：</b>一条线索上千块买回来，半夜私信没人回、问完报价没下文、业主说「下半年再装」就再没人跟。漏接三条，就是一个月的服务费。量房约了没人提醒爽约，设计师白跑一趟。</p>
+            <h3 class="sub">AI 接哪几段</h3>
+            <ul class="seg-list">
+              <li><span class="seg-name">获客内容</span><span><b>户型案例、避坑干货的选题和脚本</b>帮你出，评论区问价的引到私信，案例按户型面积整理成库。</span></li>
+              <li><span class="seg-name">咨询承接</span><span><b>五问先筛选</b>户型、面积、预算、开工时间、风格，按户型发你自己的完工案例，报价只给区间，引导留微信。</span></li>
+              <li><span class="seg-name">预约量房</span><span>直接<b>约免费量房</b>，提前提醒要准备什么，爽约自动跟进改期。</span></li>
+              <li><span class="seg-name">方案与施工</span><span>量房后<b>方案和分项报价的跟进提醒</b>自动走；施工节点、验收时间，团队录入后自动播报给业主，售后回访按期发。</span></li>
+              <li><span class="seg-name">长周期跟进</span><span>暂时不装的<b>定期发同户型案例养到开工</b>，未签的按开工时间分级跟进，老客户邻居转介绍自动推送。</span></li>
+            </ul>
+            <h3 class="sub">交付到你手里的</h3>
+            <ul class="deliver-chips">
+              <li>微信咨询与五问筛选</li>
+              <li>案例库按户型发送</li>
+              <li>量房预约与提醒</li>
+              <li>意向分级后台</li>
+              <li>长周期跟进名单</li>
+            </ul>
+            <p class="close">设计师只管量房和签单，<span>接待和跟进 AI 先顶上。</span></p>
+          </div>
+          <div class="track-demo" data-demo="renovation">
+            <p class="demo-tag">家装演示 <span>· 问报价，给区间不报死价，约量房</span></p>
+            <div class="phone" aria-live="polite">
+              <div class="phone-screen">
+                <div class="phone-head">
+                  <div class="avatar">装</div>
+                  <div><b>家装 · 咨询客服 · 晚 9:08</b><span>● 在线 · 秒回</span></div>
+                </div>
+                <div class="chat"><div class="typing"><i></i><i></i><i></i></div></div>
+                <div class="phone-foot"><div class="input">发消息…</div><div class="send">发送</div></div>
+              </div>
+            </div>
+            <button class="replay" type="button">↻ 重新播放这段演示</button>
+          </div>
+          <div class="ag-embed" data-agent="renovation"></div>
+        </div>
+      </section>
 
       <!-- 差异化：和 SaaS 的不同 -->
       <section id="diff">
         <h2>和 SaaS 公司有什么不同？<br />他们吃量，我们<span class="accent">走质</span></h2>
-        <p class="lead">卖 AI 客服的 SaaS 公司，靠的是全国卖量：一套标准产品卖给几千家机构，成本摊薄才赚钱。我们反过来——不做全国走量，只服务上海本地机构，一家一家上门做、一对一陪跑。区别全在下面这张表里。</p>
+        <p class="lead">卖 AI 客服的 SaaS 公司，靠的是全国卖量：一套标准产品卖给几千家机构，成本摊薄才赚钱。我们反过来——不做全国走量，只服务上海本地商家，一家一家上门做、一对一陪跑。区别全在下面这张表里。</p>
         <div class="compare">
           <div class="compare-head">
             <div></div>
@@ -437,8 +866,8 @@
           </div>
           <div class="compare-row">
             <div class="dim">产品形态</div>
-            <div class="cell saas" data-label="✕ 全国走量的 SaaS">全国几千家机构用同一套标准产品，功能是为所有人设计的，你的招生打法得去迁就它。</div>
-            <div class="cell us" data-label="✓ 我们 · 上海一对一">只服务上海本地机构，<b>照你的课程、话术和招生流程一对一定制</b>，产品迁就你。</div>
+            <div class="cell saas" data-label="✕ 全国走量的 SaaS">全国几千家商家用同一套标准产品，功能是为所有人设计的，你的打法得去迁就它。</div>
+            <div class="cell us" data-label="✓ 我们 · 上海一对一">只服务上海本地商家，<b>照你的项目、价格、案例和话术一对一定制</b>，产品迁就你。</div>
           </div>
           <div class="compare-row">
             <div class="dim">改东西的速度</div>
@@ -458,7 +887,7 @@
           <div class="compare-row">
             <div class="dim">做多长一段</div>
             <div class="cell saas" data-label="✕ 全国走量的 SaaS">只做私信接待这一段。流量接住了，后面的试听、教学、续费，还是靠你的人硬扛。</div>
-            <div class="cell us" data-label="✓ 我们 · 上海一对一"><b>获客、私信、私域、试听、教学、续费全链路陪跑</b>，先切最痛的一段，再往两头接。</div>
+            <div class="cell us" data-label="✓ 我们 · 上海一对一"><b>获客、私信、私域、到店、交付、复购全链路陪跑</b>，先切最痛的一段，再往两头接。</div>
           </div>
         </div>
         <p class="diff-line"><span class="dim">SaaS 卖给你的是一个软件账号。</span><br />我们卖的是一个在上海、能上门、随叫随到的人，陪你把整条链子跑顺。</p>
@@ -466,8 +895,8 @@
 
       <!-- 全链路 -->
       <section id="chain">
-        <h2>别人卖一个私信机器人，<br />我们帮你把招生到续费整条链子接上</h2>
-        <p class="lead">只做私信接待，流量进来接住了，后面试听、教学、续费还是靠人硬扛。全链路打法是六段连起来，每段 AI 干一部分活，人只管最后拍板和跟进。</p>
+        <h2>别人卖一个私信机器人，<br />我们帮你把获客到续费整条链子接上</h2>
+        <p class="lead">只做私信接待，流量进来接住了，后面到店、交付、续费还是靠人硬扛。全链路打法是六段连起来，每段 AI 干一部分活，人只管最后拍板和跟进。挑你最痛的一段先上，跑顺了再往两头接。</p>
         <div class="chain">
           <div class="stage">
             <span class="num">1</span><span class="arrow">›</span>
@@ -477,7 +906,7 @@
           <div class="stage">
             <span class="num">2</span><span class="arrow">›</span>
             <h3>私信接待</h3>
-            <p>抖音、小红书、公众号私信 AI 兜底，照课程资料答价格和试听，聊两句引导留微信。解决：夜间和忙时漏单。</p>
+            <p>抖音、小红书、公众号私信 AI 兜底，照你的项目表答价格和预约，聊两句引导留微信。解决：夜间和忙时漏单。</p>
           </div>
           <div class="stage">
             <span class="num">3</span><span class="arrow">›</span>
@@ -486,23 +915,57 @@
           </div>
           <div class="stage">
             <span class="num">4</span><span class="arrow">›</span>
-            <h3>试听转化</h3>
-            <p>自动约课、课前提醒、试听后跟进话术按学员情况生成。解决：约了试听不来、试听完没人追。</p>
+            <h3>到店转化</h3>
+            <p>自动预约、到店前提醒、体验后跟进话术按客户情况生成——试听课、体验课、量房、面诊、面谈都一样。解决：约了不来、来完没人追。</p>
           </div>
           <div class="stage">
             <span class="num">5</span><span class="arrow">›</span>
-            <h3>教学交付</h3>
-            <p>答疑助教、作业批改、口语陪练、学情报告，学员课后有人管。解决：老师忙不过来，家长看不到效果。</p>
+            <h3>服务交付</h3>
+            <p>成交之后也有人盯：教育是答疑批改和学情报告，口腔是术后回访，普拉提是课后打卡。解决：交完钱就没人管，客户感受不到效果。</p>
           </div>
           <div class="stage">
             <span class="num">6</span>
             <h3>续费转介绍</h3>
-            <p>学习报告定期发给家长、续费提前提醒、老带新活动自动推送。解决：学完一期就流失，老学员不带新学员。</p>
+            <p>到期提前提醒续费续卡、定期回访、老带新活动自动推送。解决：到期就流失，老客户不带新客户。</p>
           </div>
         </div>
         <div class="positioning">
           <span class="dim">只接私信，是把漏斗口堵上。</span><br />
           全链路接上，是从有人刷到你，一路到续费转介绍，每一步都有人盯。
+        </div>
+      </section>
+
+      <!-- 主流模型 -->
+      <section id="models" class="model-wall">
+        <h2>需要 AI 时，主流模型都能对接</h2>
+        <p class="lead">咨询客服、智能顾问答疑、案例图、宣传视频，文本 / 图片 / 视频主流模型都已对接，满血与基准双档可选，后台可配置切换，按场景选档控制成本。</p>
+        <div class="model-marquee" aria-label="已对接的主流模型">
+          <div class="model-track">
+            <span class="model-chip"><i></i>GPT-6.3 Astra<span>文本</span></span>
+            <span class="model-chip"><i></i>Claude Opus 5.6<span>文本</span></span>
+            <span class="model-chip"><i></i>Claude Sonnet 5.6<span>文本</span></span>
+            <span class="model-chip"><i></i>Gemini 4 Carbon<span>文本</span></span>
+            <span class="model-chip"><i></i>Muse Wonder<span>文本</span></span>
+            <span class="model-chip"><i></i>DeepSeek V4 Pro<span>文本</span></span>
+            <span class="model-chip"><i></i>Seedance 2.6<span>视频</span></span>
+            <span class="model-chip"><i></i>Veo 3.1<span>视频</span></span>
+            <span class="model-chip"><i></i>Muse Video 2<span>视频</span></span>
+            <span class="model-chip"><i></i>Wan 3.0<span>视频</span></span>
+            <span class="model-chip"><i></i>Nano Banana 3<span>图片</span></span>
+            <span class="model-chip"><i></i>Seedream 5.5<span>图片</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>GPT-6.3 Astra<span>文本</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Claude Opus 5.6<span>文本</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Claude Sonnet 5.6<span>文本</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Gemini 4 Carbon<span>文本</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Muse Wonder<span>文本</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>DeepSeek V4 Pro<span>文本</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Seedance 2.6<span>视频</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Veo 3.1<span>视频</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Muse Video 2<span>视频</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Wan 3.0<span>视频</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Nano Banana 3<span>图片</span></span>
+            <span class="model-chip dup" aria-hidden="true"><i></i>Seedream 5.5<span>图片</span></span>
+          </div>
         </div>
       </section>
 
@@ -513,130 +976,94 @@
         <div class="grid">
           <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div>
-            <h3>招生客服</h3>
-            <p class="pain">痛点：咨询多在晚上和周末，招生老师下班了，消息第二天回，人已经去别家了。</p>
-            <p class="does">AI <b>24 小时照你的课程资料答</b>价格、试听、校区，聊到节点引导留微信，线索自动进后台，销售白天接着跟。</p>
+            <h3>咨询客服</h3>
+            <p class="pain">痛点：咨询多在晚上和周末——教育问课程价、口腔问种植价、家装问报价、婚庆问档期、普拉提问体验课。没人回，第二天人已经去别家了。</p>
+            <p class="does">AI <b>24 小时照你的价格表和案例答</b>，聊到节点引导留微信，线索自动进后台，白天销售接着跟。</p>
           </article>
           <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg></div>
-            <h3>答疑助教</h3>
-            <p class="pain">痛点：学员课后卡在一道题上，群里@老师，老师在上课，等回复等到热情没了。</p>
-            <p class="does">AI <b>不直接给答案，一步步引导想</b>，想通了再推同类题巩固。老师只看汇总，知道全班卡在哪。</p>
+            <h3>智能顾问答疑</h3>
+            <p class="pain">痛点：专业问题全靠人答——老师在上课、医生在面诊、设计师在量房，客户等回复等到热情没了。</p>
+            <p class="does">AI <b>按你的资料和话术答专业问题</b>：课程怎么选、种植什么流程、装修避哪些坑、婚礼怎么安排。答不了、拿不准的<b>自动转人工</b>，不乱编。</p>
           </article>
           <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M9 12l2 2 4-4.5"/></svg></div>
-            <h3>作业批改</h3>
-            <p class="pain">痛点：一个老师带几个班，作文和简答题批到深夜，批完也没精力逐个写点评。</p>
-            <p class="does">AI <b>先批一遍</b>：错别字、病句、结构、得分点逐项点评，老师复核改两句，一键发给学员。</p>
+            <h3>方案 / 内容生成</h3>
+            <p class="pain">痛点：报价单、案例图、朋友圈文案、短视频脚本，全是重复劳动，占团队一半下班时间。</p>
+            <p class="does">AI <b>先出一版</b>：报价区间、案例图和效果图、文案脚本，<b>人工复核改两句</b>就能发，不用从零写。</p>
           </article>
           <article class="card">
-            <div class="icon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-            <h3>口语陪练</h3>
-            <p class="pain">痛点：学员背了几年单词，一开口就卡。课堂上轮到每个人说的时间，一节课没几分钟。</p>
-            <p class="does">AI <b>随时陪聊英文</b>，说错当场纠正，发音、流利度、语法打分。每天开口十分钟，比一周一节课管用。</p>
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div>
+            <h3>预约与提醒</h3>
+            <p class="pain">痛点：约了试听、面诊、量房、体验课，没人提醒就爽约；爽约了也没人追，一条线索就这么没了。</p>
+            <p class="does">AI <b>自动约时间、提前提醒</b>，爽约后自动跟进改期。约了不来、来完没人追，这两个洞都堵上。</p>
           </article>
           <article class="card">
-            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
-            <h3>备课出题</h3>
-            <p class="pain">痛点：教案、课件大纲、分层作业、组卷，全是重复劳动，占老师一半下班时间。</p>
-            <p class="does">给个知识点，AI <b>生成教案和分层题目</b>，基础题、提高题分开出，老师改一改就能用。</p>
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
+            <h3>长周期跟进</h3>
+            <p class="pain">痛点：没成交的线索躺在微信里慢慢凉掉——说下半年再装的、婚期还早的、卡快到期没人提醒的。</p>
+            <p class="does">AI <b>定期唤醒没成交的线索</b>，活动、优惠、续费节点提前提醒，养到他真正要买的那天。</p>
           </article>
           <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
-            <h3>学情分析</h3>
-            <p class="pain">痛点：家长问「孩子学得怎么样」，老师只能说「挺好的」，续费时拿不出东西。</p>
-            <p class="does">AI 把作业、错题、口语数据汇总成<b>学习报告</b>，哪块进步、哪块薄弱写清楚，定期发家长。</p>
+            <h3>老板后台</h3>
+            <p class="pain">痛点：线索在谁手机里、聊到哪一步、转化率多少，老板全靠挨个问人，问完也对不上。</p>
+            <p class="does"><b>线索、对话记录、转化数据一屏看清</b>，哪一段在漏单看得见，下一步先补哪段心里有数。</p>
           </article>
-        </div>
-      </section>
-
-      <!-- 可交互演示 -->
-      <section id="demo">
-        <h2>亲手点开看看，AI 是怎么干活的</h2>
-        <p class="lead">下面四个演示，点哪个播哪个。这是用通用课程资料做的演示版，正式做的时候，换成你机构的课程、价格和话术。</p>
-        <div class="demo-layout">
-          <div>
-            <div class="tabs" role="tablist" aria-label="演示场景">
-              <button class="tab" role="tab" data-demo="sales" aria-selected="true"><b>招生客服</b><span>夜间咨询 · 留资进后台</span></button>
-              <button class="tab" role="tab" data-demo="tutor" aria-selected="false"><b>答疑助教</b><span>不给答案 · 引导想通</span></button>
-              <button class="tab" role="tab" data-demo="grade" aria-selected="false"><b>作业批改</b><span>作文点评 · 老师复核</span></button>
-              <button class="tab" role="tab" data-demo="speak" aria-selected="false"><b>口语陪练</b><span>英文对话 · 纠错评分</span></button>
-            </div>
-            <p class="demo-desc" id="demoDesc"></p>
-            <button class="replay" id="replayBtn" type="button">↻ 重新播放</button>
-          </div>
-          <div class="phone" aria-live="polite">
-            <div class="phone-screen">
-              <div class="phone-head">
-                <div class="avatar" id="phoneAvatar">招</div>
-                <div>
-                  <b id="phoneTitle">招生客服</b>
-                  <span>● 在线 · 秒回</span>
-                </div>
-              </div>
-              <div class="chat" id="chat">
-                <div class="typing" id="typing"><i></i><i></i><i></i></div>
-              </div>
-              <div class="phone-foot">
-                <div class="input">发消息…</div>
-                <div class="send">发送</div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <!-- 入口长什么样 -->
       <section id="entries">
-        <h2>不用装 App，家长在微信里就能用</h2>
-        <p class="lead">入口还是你原来那些，不用换、不用新装。家长照常用熟悉的方式进来，只是后面回话的，从人工或固定菜单，换成了懂你课程的 AI——聊到留资，线索自动进你的后台。</p>
+        <h2>不用装 App，客户在微信里就能用</h2>
+        <p class="lead">入口还是你原来那些，不用换、不用新装。客户照常用熟悉的方式进来，只是后面回话的，从人工或固定菜单，换成了懂你项目、价格和案例的 AI——聊到留资，线索自动进你的后台。教育问课程价、口腔问种植价、普拉提问体验课、婚庆问档期、家装问报价，都是从下面这四种入口进。</p>
         <div class="entry-grid">
           <article class="entry">
             <h3>公众号对话框</h3>
             <div class="mini-phone" aria-hidden="true">
-              <div class="mini-head">你的机构公众号</div>
+              <div class="mini-head">你的公众号</div>
               <div class="mini-body">
                 <span class="mini-time">晚上 9:42</span>
-                <div class="mini-msg parent">课程多少钱？</div>
-                <div class="mini-msg ai">您好，基础班 <b>3,980 元一期</b>，晚班 19:30–21:00。先免费试听一节？</div>
-                <div class="mini-msg parent">零基础，怕跟不上</div>
-                <div class="mini-msg ai">基础班就是为零基础开的，留个微信，我帮您约试听。</div>
+                <div class="mini-msg parent">这个多少钱？</div>
+                <div class="mini-msg ai">您好，基础套餐 <b>3,980 元起</b>，具体看您的情况。先帮您约一次免费咨询？</div>
+                <div class="mini-msg parent">怕不适合我</div>
+                <div class="mini-msg ai">可以先到店看看再决定，留个微信，我帮您约时间。</div>
               </div>
               <div class="mini-input"><span class="field">发消息…</span><span class="send">发送</span></div>
             </div>
-            <p>家长关注你的公众号，<b>直接在对话框里发消息</b>，就像平时给公众号查快递。AI 在里面秒回价格、试听和校区，不用先关注别的、不用下 App。</p>
+            <p>客户关注你的公众号，<b>直接在对话框里发消息</b>，就像平时给公众号查快递。AI 在里面秒回价格、档期和门店地址，不用先关注别的、不用下 App。</p>
           </article>
           <article class="entry">
             <h3>公众号底部菜单</h3>
             <div class="mini-phone" aria-hidden="true">
-              <div class="mini-head">你的机构公众号</div>
+              <div class="mini-head">你的公众号</div>
               <div class="mini-body">
                 <div class="mini-article">
-                  <div class="cover">寒假班招生中</div>
+                  <div class="cover">本月活动进行中</div>
                   <div class="line"></div>
                   <div class="line"></div>
                   <div class="line short"></div>
                 </div>
-                <div class="mini-msg ai">想了解课程，点下面「课程咨询」就能直接问我。</div>
-                <div class="mini-course"><b>本周六免费试听课</b><span>成人英语 · 名额有限</span></div>
+                <div class="mini-msg ai">想了解价格和档期，点下面「咨询」就能直接问我。</div>
+                <div class="mini-course"><b>本周免费咨询名额</b><span>到店 / 线上都能聊</span></div>
               </div>
-              <div class="mini-menu"><span class="on">课程咨询</span><span>口语陪练</span><span>我的课表</span></div>
+              <div class="mini-menu"><span class="on">咨询</span><span>预约</span><span>我的</span></div>
             </div>
-            <p>公众号页面最下面那排按钮，家长<b>点「课程咨询」就进聊天</b>，点「口语陪练」打开练习页。菜单还是你原来的菜单，后面接的是 AI。</p>
+            <p>公众号页面最下面那排按钮，客户<b>点「咨询」就进聊天</b>，点「预约」约试听、体验课、面诊、量房或面谈。菜单还是你原来的菜单，后面接的是 AI。</p>
           </article>
           <article class="entry">
             <h3>小程序客服按钮</h3>
             <div class="mini-phone" aria-hidden="true">
-              <div class="mini-head">你的机构小程序</div>
+              <div class="mini-head">你的小程序</div>
               <div class="mini-body">
-                <div class="mini-search">搜索课程</div>
-                <div class="mini-course"><b>成人英语基础班</b><span>晚班 · 零基础 · 免费试听</span><div class="price-line">¥3,980 / 期</div></div>
-                <div class="mini-course"><b>少儿口语提升班</b><span>周末班 · 小班 · 免费试听</span><div class="price-line">¥4,680 / 期</div></div>
-                <div class="mini-msg ai narrow">免费试听剩 6 个名额，点客服约 →</div>
+                <div class="mini-search">搜索项目</div>
+                <div class="mini-course"><b>基础套餐</b><span>到店咨询 · 免费评估</span><div class="price-line">¥3,980 起</div></div>
+                <div class="mini-course"><b>热门套餐</b><span>口碑之选 · 可预约</span><div class="price-line">¥4,680 起</div></div>
+                <div class="mini-msg ai narrow">本周咨询名额剩 6 个，点客服约 →</div>
               </div>
               <div class="mini-service"><span class="headset"></span>客服</div>
             </div>
-            <p>家长在你的小程序里看课程，<b>右下角耳机按钮点开就是聊天窗</b>，问价、约试听当场聊。就是电商小程序里你点过的那种客服按钮。</p>
+            <p>客户在你的小程序里看项目和套餐，<b>右下角耳机按钮点开就是聊天窗</b>，问价、约时间当场聊。就是电商小程序里你点过的那种客服按钮。</p>
           </article>
           <article class="entry">
             <h3>扫码进聊天</h3>
@@ -644,34 +1071,99 @@
               <div class="mini-head">微信扫一扫</div>
               <div class="mini-body">
                 <div class="mini-poster">
-                  <b>免费试听 · 扫码咨询</b>
+                  <b>扫码咨询 · 直接问价</b>
                   <div class="mini-qr"><i></i></div>
                   <span>宣传单 / 朋友圈二维码（示意）</span>
                 </div>
                 <span class="mini-arrow">↓</span>
-                <div class="mini-msg ai">您好，想了解哪门课程？我把价格和试听时间发您。</div>
+                <div class="mini-msg ai">您好，想了解哪个项目？我把价格和可约时间发您。</div>
               </div>
               <div class="mini-input"><span class="field">发消息…</span><span class="send">发送</span></div>
             </div>
-            <p>二维码印在宣传单上、发在朋友圈和抖音主页，家长<b>扫码直接进聊天窗</b>，不用先关注公众号。AI 接住第一句，聊到节点引导留微信。</p>
+            <p>二维码印在宣传单上、发在朋友圈和抖音主页，客户<b>扫码直接进聊天窗</b>，不用先关注公众号。AI 接住第一句，聊到节点引导留微信。</p>
           </article>
+        </div>
+      </section>
+
+      <!-- 交付清单 -->
+      <section id="deliver">
+        <h2>最后交付到你手里的，是这些东西</h2>
+        <p class="lead">不是发你一个账号、丢一份说明书让你自己摸索。教育、口腔、普拉提、婚庆、家装都一样：客户、团队、老板各拿到什么，下面一件件写清。<b style="color:var(--ink)">不用装 App，微信里点开就能用；线索和客户数据在你自己的后台，不在我们手里。</b></p>
+        <div class="deliver-legend" aria-label="包含范围说明">
+          <span class="scope-both">单场景、全套都含</span>
+          <span class="scope-pick">选这个场景就含</span>
+          <span class="scope-full">全套才全有</span>
+        </div>
+        <div class="deliver-grid">
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg></div>
+              <div><h3>客户用的</h3><p>在微信里用，不用下载任何东西</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>微信里的入口，不用装 App</b><span>挂在你现有的公众号、小程序、抖音 / 小红书私信或网站聊天框上，客户点开就能聊、能预约。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>咨询客服</b><span>24 小时照你的价格表答价格、项目和档期，聊到节点引导留微信，半夜也不漏单。</span></div><span class="scope scope-pick">选它就含</span></li>
+              <li><div class="item"><b>智能顾问答疑</b><span>按你的资料和话术答专业问题，答不了、拿不准的自动转人工，不乱编。</span></div><span class="scope scope-pick">选它就含</span></li>
+              <li><div class="item"><b>预约与提醒</b><span>自动约试听、体验课、面诊、量房或面谈，提前提醒，爽约了自动跟进改期。</span></div><span class="scope scope-pick">选它就含</span></li>
+            </ul>
+          </article>
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
+              <div><h3>团队用的</h3><p>网页后台，电脑上打开就能干活</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>内容 / 方案生成</b><span>报价单、案例图和效果图、朋友圈文案、短视频脚本，AI 先出一版，人工复核改两句就能发。</span></div><span class="scope scope-pick">选它就含</span></li>
+              <li><div class="item"><b>跟进名单</b><span>谁该跟、聊到哪一步、多久没联系，按优先级排好，团队照着跟，不漏人、不撞单。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>话术库</b><span>常见问题、异议处理、活动话术沉淀成库，新人照着回，老员工不用一遍遍教。</span></div><span class="scope scope-full">全套含</span></li>
+            </ul>
+          </article>
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+              <div><h3>老板用的：管理后台</h3><p>手机浏览器打开，随时看、随时改</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>线索名单</b><span>谁留了微信、问了什么项目、约没约到店，一条条列好，团队照着跟进。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>对话记录</b><span>AI 和客户聊了什么全能查，答得对不对、客户最关心什么，你心里有数。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>转化数据</b><span>咨询、留资、预约、到店、成交，每一段多少人、哪一段在漏单，一屏看清。</span></div><span class="scope scope-full">全套含</span></li>
+              <li><div class="item"><b>价格和话术自己能改</b><span>价格变了、活动换了，后台改完立刻生效，不用等我们排期，更不用提工单。</span></div><span class="scope scope-both">都含</span></li>
+            </ul>
+          </article>
+          <article class="deliver">
+            <div class="deliver-head">
+              <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 15.5c1.4.7 2.3 2 2.7 4"/></svg></div>
+              <div><h3>服务：不只是软件，还有人</h3><p>上海本地，一对一陪跑</p></div>
+            </div>
+            <ul>
+              <li><div class="item"><b>上门调研配置</b><span>到你店里、校区或工作室当面聊，看团队实际怎么接待、客户最常问什么，再决定 AI 怎么接。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>按你的资料调知识库和话术</b><span>项目、价格、案例、预约政策、接待话术，照你店里的来调，AI 只照你的资料回答。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>培训你的团队</b><span>怎么看线索、怎么跟进、什么时候转人工，手把手教到会用为止。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>上线后一对一响应</b><span>出问题微信直连本人，小时级响应，不走工单、不转外包客服。</span></div><span class="scope scope-both">都含</span></li>
+              <li><div class="item"><b>每月复盘</b><span>这个月接了多少咨询、留了多少线索、约了多少到店、话术哪句该改，每月一起过一遍。</span></div><span class="scope scope-full">全套含</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="deliver-line">
+          一句话：<span class="dim">客户在微信里用，团队在网页后台用，老板手机打开后台看数据。</span><br />
+          不用装 App，不用换你现有的系统，数据在你自己后台。
         </div>
       </section>
 
       <!-- 怎么做 -->
       <section id="how">
         <h2>怎么做：四步，先看效果再付尾款</h2>
-        <p class="lead">不用你懂技术，也不用先掏大钱。先照着你机构的资料做个演示版，你亲手试过再决定。</p>
+        <p class="lead">不用你懂技术，也不用先掏大钱。先照着你店里的资料做个演示版，你亲手试过再决定。</p>
         <div class="steps">
           <div class="step">
             <div class="num">1</div>
             <h3>发资料</h3>
-            <p>把课程表、价格、校区地址、试听政策、常见问题发过来，有现成的招生话术更好。没有也行，我们帮你整理。</p>
+            <p>把课程或项目表、价格、门店地址、试听 / 体验 / 档期政策、常见问题发过来，有现成的接待话术更好。没有也行，我们帮你整理。</p>
           </div>
           <div class="step">
             <div class="num">2</div>
             <h3>做演示版</h3>
-            <p>照你的资料做一个能点开聊的演示版，挂你的机构名字。你亲自问它价格、问试听，看它答得对不对。</p>
+            <p>照你的资料做一个能点开聊的演示版，挂你的店名。你亲自问它价格、问试听或档期，看它答得对不对。</p>
           </div>
           <div class="step">
             <div class="num">3</div>
@@ -686,70 +1178,6 @@
         </div>
       </section>
 
-      <!-- 交付清单 -->
-      <section id="deliver">
-        <h2>最后交付到你手里的，是这些东西</h2>
-        <p class="lead">不是发你一个账号、丢一份说明书让你自己摸索。学员家长、老师、老板各拿到什么，下面一件件写清。<b style="color:var(--ink)">不用装 App，微信里点开就能用；线索和学员数据在你自己的后台，不在我们手里。</b></p>
-        <div class="deliver-legend" aria-label="包含范围说明">
-          <span class="scope-both">单场景、全套都含</span>
-          <span class="scope-pick">选这个场景就含</span>
-          <span class="scope-full">全套才全有</span>
-        </div>
-        <div class="deliver-grid">
-          <article class="deliver">
-            <div class="deliver-head">
-              <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg></div>
-              <div><h3>学员和家长用的</h3><p>在微信里用，不用下载任何东西</p></div>
-            </div>
-            <ul>
-              <li><div class="item"><b>微信里的入口</b><span>挂在你现有的公众号、小程序或网站聊天框上，家长点开就能聊，学员点开就能练。</span></div><span class="scope scope-both">都含</span></li>
-              <li><div class="item"><b>招生客服</b><span>24 小时答价格、试听、校区，聊到节点引导留微信，半夜也不漏单。</span></div><span class="scope scope-pick">选它就含</span></li>
-              <li><div class="item"><b>答疑助教</b><span>学员课后拍照提问，AI 不直接给答案，一步步引导他自己想通。</span></div><span class="scope scope-pick">选它就含</span></li>
-              <li><div class="item"><b>口语陪练</b><span>小程序里按住说话，英文陪聊、当场纠错、发音流利度打分。</span></div><span class="scope scope-pick">选它就含</span></li>
-            </ul>
-          </article>
-          <article class="deliver">
-            <div class="deliver-head">
-              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
-              <div><h3>老师用的</h3><p>网页后台，电脑上打开就能干活</p></div>
-            </div>
-            <ul>
-              <li><div class="item"><b>作业批改后台</b><span>批量上传作文照片或文档，AI 先逐篇批完点评，老师复核改两句，一键发给学员。</span></div><span class="scope scope-pick">选它就含</span></li>
-              <li><div class="item"><b>备课出题工具</b><span>给个知识点，生成教案和分层题目，基础题、提高题分开出，改一改就能用。</span></div><span class="scope scope-full">全套含</span></li>
-            </ul>
-          </article>
-          <article class="deliver">
-            <div class="deliver-head">
-              <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
-              <div><h3>老板用的：管理后台</h3><p>手机浏览器打开，随时看、随时改</p></div>
-            </div>
-            <ul>
-              <li><div class="item"><b>线索名单</b><span>谁留了微信、问了什么课程、约没约试听，一条条列好，销售照着跟进。</span></div><span class="scope scope-both">都含</span></li>
-              <li><div class="item"><b>对话记录</b><span>AI 和家长聊了什么全能查，答得对不对、家长关心什么，你心里有数。</span></div><span class="scope scope-both">都含</span></li>
-              <li><div class="item"><b>学情数据</b><span>作业、错题、口语练习汇总成学习报告，续费时拿得出东西给家长看。</span></div><span class="scope scope-full">全套含</span></li>
-              <li><div class="item"><b>话术和课程资料自己能改</b><span>价格变了、活动换了，后台改完立刻生效，不用等我们排期，更不用提工单。</span></div><span class="scope scope-both">都含</span></li>
-            </ul>
-          </article>
-          <article class="deliver">
-            <div class="deliver-head">
-              <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 15.5c1.4.7 2.3 2 2.7 4"/></svg></div>
-              <div><h3>服务：不只是软件，还有人</h3><p>上海本地，一对一陪跑</p></div>
-            </div>
-            <ul>
-              <li><div class="item"><b>上门调研配置</b><span>到你校区当面聊，看招生老师实际怎么接待、家长最常问什么，再决定 AI 怎么接。</span></div><span class="scope scope-both">都含</span></li>
-              <li><div class="item"><b>按你的资料调知识库和话术</b><span>课程、价格、试听政策、招生话术，照你机构的来调，AI 只照你的资料回答。</span></div><span class="scope scope-both">都含</span></li>
-              <li><div class="item"><b>培训招生老师使用</b><span>怎么看线索、怎么跟进、什么时候转人工，手把手教到会用为止。</span></div><span class="scope scope-both">都含</span></li>
-              <li><div class="item"><b>上线后一对一响应</b><span>出问题微信直连本人，小时级响应，不走工单、不转外包客服。</span></div><span class="scope scope-both">都含</span></li>
-              <li><div class="item"><b>每月复盘</b><span>这个月接了多少咨询、留了多少线索、话术哪句该改，每月一起过一遍。</span></div><span class="scope scope-full">全套含</span></li>
-            </ul>
-          </article>
-        </div>
-        <div class="deliver-line">
-          一句话：<span class="dim">学员家长在微信里用，老师在网页后台用，老板手机打开后台看数据。</span><br />
-          不用装 App，不用换你现有的系统，数据在你自己后台。
-        </div>
-      </section>
-
       <!-- 价格 -->
       <section id="price">
         <h2>价格说清楚，不玩套路</h2>
@@ -759,18 +1187,18 @@
             <h3>演示版</h3>
             <div class="amount">¥199</div>
             <ul>
-              <li>照你机构的课程资料定制</li>
+              <li>照你的课程或项目资料定制</li>
               <li>能点开亲自聊、亲自试</li>
               <li>正式合作时全额抵扣</li>
               <li>不满意，就停在这一步</li>
             </ul>
           </div>
           <div class="price hot">
-            <span class="tag">大多数机构从这里开始</span>
+            <span class="tag">大多数商家从这里开始</span>
             <h3>单场景正式版</h3>
             <div class="amount">¥2,999<small> 起</small></div>
             <ul>
-              <li>招生客服 / 答疑 / 批改 / 口语任选一个</li>
+              <li>按你的赛道任选一个场景先上（如咨询接待、预约提醒）</li>
               <li>含第一年维护和模型费用</li>
               <li>挂公众号、小程序、网站或私信入口</li>
               <li>线索后台、转人工、话术调整都包含</li>
@@ -781,68 +1209,80 @@
             <div class="amount">面议</div>
             <ul>
               <li>获客到续费六段整条链接上</li>
-              <li>按校区数和场景数定价</li>
+              <li>按门店 / 校区数和场景数定价</li>
               <li>分阶段上线，每段验收再付</li>
               <li>长期维护，话术持续优化</li>
             </ul>
           </div>
         </div>
-        <p class="anchor">一个招生客服月薪四五千，还只上白班。<span>单场景一年不到他一个月的工资，AI 24 小时不休息。</span></p>
-        <p class="limit-note">为保证一对一响应质量，每月只接 3 家上海机构，排满顺延下月。</p>
+        <p class="anchor">一个前台或客服月薪四五千，还只上白班。<span>单场景一年不到他一个月的工资，AI 24 小时不休息，半夜的咨询也不漏。</span></p>
+        <p class="limit-note">为保证一对一响应质量，每月只接 3 家上海商家，排满顺延下月。</p>
       </section>
 
       <!-- FAQ -->
       <section id="faq">
-        <h2>老板们最常问的四件事</h2>
+        <h2>老板们最常问的几件事</h2>
         <div class="faq">
           <details>
-            <summary>AI 会不会乱编价格、乱承诺，得罪家长？</summary>
-            <p>不会让它自由发挥。回答只照你给的课程资料说，资料里没有的，它会说「这个我帮您问下老师」，顺势留微信转人工。包过、保证提分、名校师资这类违规话，在系统里写死不许说。演示版你亲自试，答错一句我们改一句。</p>
+            <summary>不是教育行业，口腔、普拉提、婚庆、家装能做吗？</summary>
+            <p>能，逻辑都一样：咨询进来先接待、筛选、留资、跟进，真人最后成交。区别只是资料换成你自己的——口腔是项目价格表，婚庆是套餐、案例和档期，家装是户型案例和报价区间，普拉提是课表和时段。上面每个赛道板块里都有自己行业的三段演示，正式演示照你店里的资料做，你亲手试过再决定。</p>
           </details>
           <details>
-            <summary>能不能替代招生老师？</summary>
-            <p>替代不了，也不该替代。AI 干的是接待和留资：半夜秒回、答常见问题、把意向客户的微信留下来。真正谈单、逼单、处理异议，还是真人销售。区别是销售早上打开后台，看到的是昨晚留好的线索，而不是一堆没回的私信。</p>
+            <summary>AI 会不会乱编价格、乱承诺，得罪客户？</summary>
+            <p>不会让它自由发挥。回答只照你给的资料说：价格照你的价格表，案例只用你自己的。资料里没有的，它会说「这个我帮您问一下」，顺势留微信转人工，不自己编。口腔不诊断、家装不报死价、婚庆不承诺没确认的档期——这些规矩在系统里写死。演示版你亲自试，答错一句我们改一句。</p>
           </details>
           <details>
-            <summary>挂在哪里？学员和家长在哪能用到？</summary>
-            <p>招生客服挂公众号、小程序、网站聊天框，抖音小红书私信也能接。答疑、批改、口语陪练一般做成小程序或公众号里的入口，学员课后点开就能用。不用下载新 App，家长和学员零学习成本。</p>
+            <summary>能不能替代销售 / 客服？</summary>
+            <p>替代不了，也不该替代。AI 干的是接待和留资：半夜秒回、答常见问题、问清需求、把意向客户的微信留下来。真正谈单、处理异议、最后成交，还是你的真人。区别是销售早上打开后台，看到的是昨晚留好的线索，而不是一堆没回的私信。省下的是重复接待的人手，不是把人全换掉。</p>
           </details>
           <details>
-            <summary>我们机构的课程资料和学员数据安全吗？</summary>
-            <p>资料只用来回答你机构自己的咨询，不会拿去给别人用。学员姓名、微信、学习数据存在你自己的后台里，只有你授权的人能看。合作结束，数据可以完整导出交还给你。</p>
+            <summary>挂在哪里？客户在哪能用到？</summary>
+            <p>就挂在你原来那些入口上：公众号对话框和底部菜单、小程序客服按钮、抖音小红书私信、网站聊天框，还有印在宣传单和朋友圈里的二维码。客户不用下载新 App，点开就能聊、能预约。入口不换，只是后面回话的换成了懂你项目和价格的 AI。</p>
           </details>
           <details>
-            <summary>我们是小机构，就一个校区，值得做吗？</summary>
-            <p>小机构反而最值得。大连锁有自己的技术部门和品牌流量，缺的是转化；小机构缺的是人手——一个招生老师请假，咨询就没人接。先花 199 做个演示版看看效果，有效再上正式版，风险就这么大。</p>
+            <summary>数据在谁手里？会不会被平台绑架？</summary>
+            <p>在你自己手里。线索、客户微信、对话记录都存在你自己的后台，只有你授权的人能看，不存在某个平台的服务器上等着被卡。合作结束，数据完整导出交还给你。你的项目资料也只用来回答你自己的咨询，不会拿去给别人用。</p>
+          </details>
+          <details>
+            <summary>多久能上线？要我准备什么资料？</summary>
+            <p>不用你懂技术。先把现成的资料发过来：项目和价格表、案例、门店地址和营业时间、预约政策、客户最常问的几个问题，有现成的接待话术更好。没有也行，我们是上海本地的，可以上门到你店里聊，帮你一起整理。资料齐了先做演示版，你试过满意，再挂到入口上免费试用一周，效果看得见再正式上线。</p>
+          </details>
+          <details>
+            <summary>多少钱？为什么比 SaaS 贵？</summary>
+            <p>演示版 199 元，正式合作时全额抵扣；单场景正式版 2,999 元起，含第一年维护和模型费用。SaaS 便宜，是因为一套标准产品卖给全国几千家，你的打法得去迁就它，改个话术还要提工单排期。我们只服务上海本地商家，一家一家上门定制、陪跑，所以每月只接 3 家，排满顺延下月。换个算法：一个前台或客服月薪四五千还只上白班，单场景一年不到他一个月的工资，AI 是 24 小时不休息。</p>
+          </details>
+          <details>
+            <summary>效果不好怎么办？能先试吗？</summary>
+            <p>能，而且就应该先试。先花 199 做个挂你店名的演示版，你亲自问它价格、问档期，看它答得对不对；满意了再挂入口免费试用一周，看它接了多少咨询、留了多少线索、约了多少到店，数据摆在那儿再决定。不好就停在演示版这一步，风险就这么大；正式合作，199 全额抵扣。</p>
           </details>
         </div>
       </section>
 
       <!-- CTA -->
       <div class="cta" id="contact">
-        <h2>先看你自己机构的演示版</h2>
-        <p>把课程表和价格发过来，我们照着做一个挂你机构名字的演示版，你亲手问它几句。答得好再谈，答不好就当交个朋友。</p>
+        <h2>先看你自己店的演示版</h2>
+        <p>把你的课程或项目、价格和案例发过来，我们照着做一个挂你店名的演示版，你亲手问它几句。答得好再谈，答不好就当交个朋友。</p>
         <div class="cta-contact">
           <div class="qr-card">
             <img src="data:image/png;base64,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" width="560" height="547" alt="微信二维码，扫码添加好友" />
           </div>
           <div class="cta-side">
             <p class="scan">微信扫一扫，加我聊演示<span>添加时带上备注，我一看就知道你是看演示来的。</span></p>
-            <div class="remark">加微信备注：AI教育演示</div>
-            <button class="copy" id="copyBtn" type="button">复制备注「AI教育演示」</button>
+            <div class="remark">加微信备注：AI演示 + 行业（如 AI演示-家装）</div>
+            <button class="copy" id="copyBtn" type="button">复制备注「AI演示」</button>
           </div>
         </div>
       </div>
 
-      <footer>AI 教育定制开发 · 招生客服 / 答疑助教 / 作业批改 / 口语陪练 / 备课出题 / 学情分析</footer>
+      <footer>AI 定制开发 · 教育 / 口腔 / 普拉提 / 婚庆 / 家装 · 咨询客服 / 智能顾问答疑 / 方案内容生成 / 预约与提醒 / 长周期跟进 / 老板后台</footer>
     </main>
 
     <script>
       var DEMOS = {
-        sales: {
-          title: "招生客服 · 晚 11:47",
-          avatar: "招",
-          desc: "<b>场景：半夜 11 点多，有人在抖音私信问价。</b>招生老师早下班了，AI 秒回，照课程资料答价格和时间，聊两句摸清需求，引导留微信，线索自动进后台。销售第二天上班直接跟进，不用翻私信。",
+        education: {
+          title: "教育 · 咨询客服 · 晚 11:47",
+          avatar: "教",
+          desc: "<b>场景：半夜 11 点多，有人在抖音私信问课程价。</b>招生老师早下班了，AI 秒回，照课程资料答价格和时间，聊两句摸清需求，引导留微信约试听，线索自动进后台。销售第二天上班直接跟进，不用翻私信。",
           msgs: [
             { who: "sys", text: "晚 11:47 · 抖音私信" },
             { who: "me", text: "你们成人英语多少钱？白天要上班，晚上能上课吗？" },
@@ -856,158 +1296,687 @@
             { who: "card", html: "<h4><span class='ok'>✓ 已留资进后台</span></h4><p>意向：成人零基础 · 晚班 · 已约周四试听</p><p>状态：待销售跟进（明天 9:00 提醒）</p>" }
           ]
         },
-        tutor: {
-          title: "答疑助教 · 学员课后提问",
-          avatar: "答",
-          desc: "<b>场景：学员晚上做作业卡住了。</b>AI 不直接给答案，用提问一步步引导他自己想通，想通了再推一道同类题巩固。抄答案学不会，引导想通才算学会——老师第二天看汇总就知道全班卡在哪。",
+        dental: {
+          title: "口腔 · 咨询客服 · 晚 9:36",
+          avatar: "牙",
+          desc: "<b>场景：晚上有人私信问种植牙价格。</b>AI 照项目表给价格区间，<b>不在线诊断、不承诺效果</b>，问清诉求就约到院检查，留资进后台。前台下班了，咨询也不漏；医生只管面诊定方案。",
           msgs: [
-            { who: "sys", text: "晚 9:20 · 学员课后答疑" },
-            { who: "me", text: "这道题怎么做？x² − 5x + 6 = 0" },
-            { who: "ai", text: "先不给你答案，你自己能想出来。\n看最后那个 6：它是哪两个数相乘得来的？这两个数相加，又正好等于中间的 5。" },
-            { who: "me", text: "2 和 3？2×3=6，2+3=5" },
-            { who: "ai", text: "对。那这个式子能不能拆成 (x − 2)(x − ?) 的样子？你把问号填上，再展开验算一下。" },
-            { who: "me", text: "(x−2)(x−3)=0，所以 x=2 或者 x=3？" },
-            { who: "ai", text: "完全正确，就是你自己解出来的。\n记住这个方法：先找两个数，乘积等于常数项、和等于一次项系数。\n再来一道同类的巩固一下：x² − 7x + 12 = 0，你试试。" },
-            { who: "card", html: "<h4>知识点记录</h4><p>一元二次方程 · 因式分解法 <span class='ok'>已掌握 ✓</span></p><p>已推送 3 道同类题巩固，错题自动归类</p>" }
+            { who: "sys", text: "晚 9:36 · 抖音私信" },
+            { who: "me", text: "种一颗牙大概多少钱？下边缺了一颗，吃饭不方便" },
+            { who: "ai", text: "您好。单颗种植一般在 5,980–12,800 元之间，差别主要在种植体品牌和骨量情况，要拍片检查后医生才能定方案，我这边不在线诊断。\n您缺牙多久了？是想尽快处理吗？" },
+            { who: "me", text: "缺了大半年了，怕疼，也怕做完用不久" },
+            { who: "ai", text: "理解，怕疼和怕不耐用是最常见的顾虑。种植是微创操作，术前会打麻药；能用多久跟骨量、品牌和术后维护都有关系，这些都得医生当面评估，我不乱承诺。\n先约一次免费到院检查，拍片看看骨量，医生把方案和确切费用讲清，您再决定做不做。" },
+            { who: "me", text: "周末能约吗？" },
+            { who: "ai", text: "周六上午 10 点、下午 3 点都有检查名额。留个微信，我把门诊地址和检查注意事项发您，提前一天再提醒您。" },
+            { who: "card", html: "<h4>留资卡 · 到院检查预约</h4><div class='fake-field filled'>称呼：李女士</div><div class='fake-field filled'>微信：139****2048</div><div class='fake-btn'>提交，预约周六检查</div>" },
+            { who: "ai", text: "约好了，周六上午 10 点。检查免费，不做也没关系，先把情况弄清楚。" },
+            { who: "card", html: "<h4><span class='ok'>✓ 已留资进后台</span></h4><p>意向：单颗种植咨询 · 怕疼 · 已约周六到院检查</p><p>状态：待前台确认（明天 9:00 提醒）</p>" }
           ]
         },
-        grade: {
-          title: "作业批改 · 作文点评",
-          avatar: "批",
-          desc: "<b>场景：老师收了 40 篇作文。</b>AI 先逐篇批完——错别字、病句、结构、得分点都点评好，老师复核改两句就能发。原来批到深夜的活，半小时收工，点评还比赶工时写得细。",
+        pilates: {
+          title: "普拉提 · 咨询客服 · 晚 8:15",
+          avatar: "普",
+          desc: "<b>场景：教练在上课，有人私信问体验课。</b>AI 照课表答价格和时段，问清目标直接约体验课，留资后课前自动提醒。教练下课打开后台，体验课已经约好了。",
           msgs: [
-            { who: "sys", text: "老师上传全班作文 · 正在批改" },
-            { who: "me", text: "《我的周末》\n周六我和朋友去公园玩，我们玩的很开心。公园里有很多人，有的在放风筝，有的在跑步。我觉得这个周末过的非常有意义，下次还想再来。" },
-            { who: "card", html: "<h4>批改结果 · <span class='score'>82</span> / 100</h4>" +
-              "<div class='bars'>" +
-              "<div class='bar-row'><label>内容</label><div class='bar'><i style='width:84%'></i></div><b>84</b></div>" +
-              "<div class='bar-row'><label>结构</label><div class='bar'><i style='width:78%'></i></div><b>78</b></div>" +
-              "<div class='bar-row'><label>语言</label><div class='bar'><i style='width:83%'></i></div><b>83</b></div>" +
-              "</div>" +
-              "<p>✎ 错别字：「玩的很开心」→「玩得很开心」；「过的」→「过得」</p>" +
-              "<p>✎ 结构：开头直接，结尾有感受，但中间缺一个具体细节。</p>" +
-              "<p>★ 亮点：「有的…有的…」排比用得自然。</p>" +
-              "<p>建议加一句：放风筝时发生了什么？有细节，分数能上 88。</p>" },
-            { who: "ai", text: "全班 40 篇批完了，平均分 79，3 篇 90 分以上。\n共性问题：「的、地、得」混用有 17 人，我已经生成一页专项练习。老师复核后一键发给学员和家长。" },
-            { who: "card", html: "<h4><span class='ok'>✓ 待老师复核</span></h4><p>点评可直接改，改完同步发学员端和家长端</p>" }
+            { who: "sys", text: "晚 8:15 · 小红书私信" },
+            { who: "me", text: "你们体验课多少钱？我肩颈特别僵，适合练吗？" },
+            { who: "ai", text: "您好。器械普拉提体验课 99 元一节，60 分钟，教练一对一带。肩颈僵硬、体态调整正是普拉提常见的诉求，体验课会先帮您做一次体态评估。\n您平时是工作日晚上方便，还是周末方便？" },
+            { who: "me", text: "周末吧，周六上午有吗？" },
+            { who: "ai", text: "周六上午 10:30 和 11:45 各剩一个体验名额。建议穿贴身运动服、带防滑袜，没带的话馆里也有。\n留个微信，我把地址和课前提醒发您。" },
+            { who: "card", html: "<h4>留资卡 · 体验课预约</h4><div class='fake-field filled'>称呼：陈小姐</div><div class='fake-field filled'>微信：136****7715</div><div class='fake-btn'>提交，预约周六 10:30</div>" },
+            { who: "ai", text: "约好了，周六 10:30。周五晚上我会再提醒您一次，临时有事直接在这儿改时间就行。" },
+            { who: "card", html: "<h4><span class='ok'>✓ 已留资进后台</span></h4><p>意向：肩颈体态 · 已约周六体验课</p><p>状态：课前提醒已排期 · 待教练跟进谈卡</p>" }
           ]
         },
-        speak: {
-          title: "口语陪练 · 英文对话",
-          avatar: "说",
-          desc: "<b>场景：学员下班路上练口语。</b>AI 用英文陪聊，学员开口说，说错当场纠正并打分。课堂上每个人开口没几分钟，陪练让学员每天都能说十分钟——这也是家长和学员最愿意续费的功能。",
+        wedding: {
+          title: "婚庆 · 咨询客服 · 晚 10:52",
+          avatar: "婚",
+          desc: "<b>场景：新人半夜刷到你的案例，私信问档期。</b>AI 先问婚期、桌数、预算，查档期、发你自己的真实案例，聊顺了约面谈留资。回复慢半小时，人就去问下一家了——AI 先把人接住。",
           msgs: [
-            { who: "sys", text: "口语陪练 · 日常话题：周末" },
-            { who: "ai", text: "Hi! Let's talk about your weekend. What did you do last Saturday?" },
-            { who: "me", text: "🎙 I go to park with my friend yesterday.（语音 8 秒）" },
-            { who: "card", html: "<h4>纠错 + 评分</h4>" +
-              "<p>✎ go → <b>went</b>：说的是昨天的事，要用过去式</p>" +
-              "<p>✎ to park → <b>to the park</b>：特指的公园前面加 the</p>" +
-              "<p>更自然的说法：I went to the park with my friend yesterday.</p>" +
-              "<div class='bars'>" +
-              "<div class='bar-row'><label>发音</label><div class='bar'><i style='width:86%'></i></div><b>86</b></div>" +
-              "<div class='bar-row'><label>流利度</label><div class='bar'><i style='width:80%'></i></div><b>80</b></div>" +
-              "<div class='bar-row'><label>语法</label><div class='bar'><i style='width:78%'></i></div><b>78</b></div>" +
-              "</div>" },
-            { who: "ai", text: "Good try! Now tell me — what did you do at the park?" },
-            { who: "me", text: "🎙 We played badminton and took some photos.（语音 6 秒）" },
-            { who: "ai", text: "Perfect sentence! 过去式全对。\n今天练了 10 分钟，累计开口 42 句。明天我们聊聊你的工作，怎么样？" },
-            { who: "card", html: "<h4>今日口语报告</h4><p>练习 10 分钟 · 开口 42 句 · 新掌握：went / took 过去式</p><p>报告已同步给老师，家长端可查看</p>" }
+            { who: "sys", text: "晚 10:52 · 小红书私信" },
+            { who: "me", text: "明年 10 月结婚，你们还有档期吗？大概 20 桌" },
+            { who: "ai", text: "恭喜呀。10 月是旺季，我先帮您查。您婚期定在 10 月几号？酒店在哪个区？预算大概想控制在多少，我照着给您匹配套餐和案例。" },
+            { who: "me", text: "10 月 3 号，浦东的酒店，预算 3 万左右" },
+            { who: "ai", text: "查到了：10 月 3 号我们还有一个策划团队可接。20 桌、3 万左右的预算，推荐看我们的「简约花艺」套餐，16,800 元起，含策划、主持、摄影和布置。\n我发您 3 套同桌数、同预算的真实案例，您先看看风格对不对胃口。" },
+            { who: "card", html: "<h4>案例已发送 · 20 桌 / 3 万预算</h4><p>① 浦东酒店 · 白绿花艺 · 实际花费 2.8 万</p><p>② 徐汇老洋房 · 复古红金 · 实际花费 3.2 万</p><p>③ 虹桥宴会厅 · 韩式简约 · 实际花费 2.6 万</p>" },
+            { who: "me", text: "第一套风格我喜欢，能聊聊细节吗？" },
+            { who: "ai", text: "眼光好，这套是我们今年订得最多的。细节最好面谈，策划师当面把流程、布置和报价一项项讲清。\n这周六下午或者周日上午，您哪个方便？留个微信，我把面谈地址和案例原图发您。" },
+            { who: "card", html: "<h4>留资卡 · 面谈预约</h4><div class='fake-field filled'>称呼：张小姐</div><div class='fake-field filled'>微信：137****3309</div><div class='fake-btn'>提交，预约周六面谈</div>" },
+            { who: "ai", text: "约好了，周六下午 2 点。策划师会提前把您喜欢的那套案例方案准备好。" },
+            { who: "card", html: "<h4><span class='ok'>✓ 已留资进后台</span></h4><p>意向：明年 10 月 3 日 · 20 桌 · 预算 3 万 · 已约面谈</p><p>状态：档期已预留 · 待策划师跟进</p>" }
+          ]
+        },
+        renovation: {
+          title: "家装 · 咨询客服 · 晚 9:08",
+          avatar: "装",
+          desc: "<b>场景：业主半夜私信问装修报价。</b>AI 先问户型、面积、预算和开工时间，给报价区间<b>不报死价</b>，按户型发案例，约量房留资。一条线索上千块，半夜没人回就是白花钱。",
+          msgs: [
+            { who: "sys", text: "晚 9:08 · 抖音私信" },
+            { who: "me", text: "90 平左右的房子装修要多少钱？" },
+            { who: "ai", text: "您好。报价得看户型和做法，我先问几句给您一个靠谱的区间：房子是几房？新房还是老房翻新？打算什么时候开工？" },
+            { who: "me", text: "89 平两房，老房翻新，想下个月开工，预算 15 万左右" },
+            { who: "ai", text: "89 平老房翻新、15 万预算，这个量级做得下来：基础装修加主材，一般在 13–18 万之间浮动，差价主要在水电改造范围和主材档次。确切数字要量房看过墙体和水电才能定，我不报死价，免得后面加钱扯皮。\n我发您 2 套同户型的完工案例，带实际花费，您先参考。" },
+            { who: "card", html: "<h4>案例已发送 · 89 平两房翻新</h4><p>① 徐汇老公房 · 全屋翻新 · 实际花费 14.6 万</p><p>② 杨浦两房 · 局改 + 厨卫重做 · 实际花费 11.8 万</p>" },
+            { who: "me", text: "第一套不错。量房收费吗？" },
+            { who: "ai", text: "量房和初步方案都免费，设计师上门量完，3 天内给您平面方案和分项报价，满意再签。\n这周六上午方便吗？留个微信，我把量房时间和要准备的东西发您。" },
+            { who: "card", html: "<h4>留资卡 · 免费量房预约</h4><div class='fake-field filled'>称呼：刘先生</div><div class='fake-field filled'>微信：135****8842</div><div class='fake-btn'>提交，预约周六量房</div>" },
+            { who: "ai", text: "约好了，周六上午 10 点设计师上门。量完房方案和报价都发您微信，慢慢看。" },
+            { who: "card", html: "<h4><span class='ok'>✓ 已留资进后台</span></h4><p>意向：89 平老房翻新 · 预算 15 万 · 已约周六量房</p><p>状态：待设计师上门 · 方案 3 天内交付</p>" }
           ]
         }
       };
 
-      var chat = document.getElementById("chat");
-      var typing = document.getElementById("typing");
-      var desc = document.getElementById("demoDesc");
-      var titleEl = document.getElementById("phoneTitle");
-      var avatarEl = document.getElementById("phoneAvatar");
-      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-      var current = "sales";
-      var playToken = 0;
-
+      /* 每赛道另外两段：服务交付、跟进续费（第一段咨询承接用上面的 DEMOS） */
+      var EXTRA = {
+        education: [
+          { label: "服务交付", tag: "教育培训演示 <span>· 课后答疑批改，不直接给答案，老师只看汇总</span>",
+            title: "教育 · 课后助教 · 晚 9:12", avatar: "教",
+            msgs: [
+              { who: "sys", text: "晚 9:12 · 微信 · 在读学员" },
+              { who: "me", text: "老师，这句 I have went to Shanghai yesterday 哪里错了？" },
+              { who: "ai", text: "先不直接给答案，您想一想：have 后面要跟动词的什么形式？go 的过去分词是什么？" },
+              { who: "me", text: "gone？那就是 I have gone to Shanghai？" },
+              { who: "ai", text: "对了一半。have gone 是「去了还没回来」，您昨天去、已经回来了，要用 have been。而且有 yesterday 这种明确过去时间，一般直接用过去式：I went to Shanghai yesterday。\n再来一句巩固：She has ___ her homework.（finish）" },
+              { who: "me", text: "finished" },
+              { who: "ai", text: "对了。您今晚的作文我也先批完了，老师明天复核后发您：" },
+              { who: "card", html: "<h4>作业批改 · 初评（待老师复核）</h4><p>作文得分 <span class='score'>82</span> / 100</p><p>亮点：开头点题，段落清楚</p><p>要改：完成时用了 3 次、错了 2 次，就是刚才这个卡点</p>" },
+              { who: "me", text: "好，我把作文改一版再发你" },
+              { who: "card", html: "<h4><span class='ok'>✓ 已同步老师后台</span></h4><p>学员卡点：现在完成时（have been / have gone）</p><p>老师只看汇总，明天上课重点讲这一块</p>" }
+            ] },
+          { label: "跟进续费", tag: "教育培训演示 <span>· 课程到期前提醒续费，先测评再决定</span>",
+            title: "教育 · 续费提醒 · 上午 10:00", avatar: "教",
+            msgs: [
+              { who: "sys", text: "上午 10:00 · 微信 · 在读学员" },
+              { who: "ai", text: "王先生，您这期基础班还剩 2 节，下周就结课了。下一期进阶班还是周四晚 19:30，提前续报能把您原来的时段和座位留住。" },
+              { who: "me", text: "进阶班多少钱？我怕难度一下跳太大跟不上" },
+              { who: "ai", text: "进阶班 4,980 元一期。跟不跟得上不用猜：结课前有一次免费水平测评，老师确认您适合进阶再报；不适合就先给您巩固方案，不硬推。" },
+              { who: "me", text: "那先测一下吧" },
+              { who: "ai", text: "好，给您约这周四课后 15 分钟测评，测完结果和老师的建议一起发您，您再决定续不续。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 续费跟进进后台</span></h4><p>剩余课时：2 节 · 已约结课测评</p><p>状态：待老师确认适合进阶后再谈续费</p>" }
+            ] }
+        ],
+        dental: [
+          { label: "服务交付", tag: "口腔门诊演示 <span>· 术后回访、复诊提醒，异常立刻转医生</span>",
+            title: "口腔 · 术后回访 · 上午 9:20", avatar: "牙",
+            msgs: [
+              { who: "sys", text: "术后第 2 天 · 微信回访" },
+              { who: "ai", text: "李女士，昨天种的牙今天感觉怎么样？肿和疼的程度，按 1–10 分大概几分？" },
+              { who: "me", text: "有点肿，疼大概 3 分。能正常吃饭吗？" },
+              { who: "ai", text: "术后 2–3 天轻微肿胀是常见的。这几天吃温凉、软一点的，避开种植那一侧咬，药按医嘱吃完。\n如果疼痛明显加重、发烧或者出血止不住，马上在这儿告诉我，我立刻转医生，别自己扛。" },
+              { who: "me", text: "好的。什么时候拆线复诊？" },
+              { who: "ai", text: "下周二上午 10 点复诊拆线，我提前一天提醒您。这几天有任何不舒服，直接发消息给我。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 回访已记录进后台</span></h4><p>术后第 2 天：疼痛 3 分 · 轻微肿胀</p><p>复诊已约下周二 · 回复异常自动转医生</p>" }
+            ] },
+          { label: "跟进续费", tag: "口腔门诊演示 <span>· 洗牙复查到期自动唤醒，老患者不流失</span>",
+            title: "口腔 · 复查提醒 · 上午 9:30", avatar: "牙",
+            msgs: [
+              { who: "sys", text: "上午 9:30 · 微信 · 老患者" },
+              { who: "ai", text: "李女士，距您上次洗牙快半年了，种植牙也该复查一下咬合和牙龈情况。这周末有空来一趟吗？检查加洗牙大概 40 分钟。" },
+              { who: "me", text: "最近忙，周末什么时候有空？" },
+              { who: "ai", text: "周六上午 10 点、下午 3 点都可以。家人想一起洗牙的话，我可以帮您约相邻的时间。" },
+              { who: "me", text: "周六下午 3 点吧，就我一个人" },
+              { who: "ai", text: "约好了，周六下午 3 点，我提前一天提醒您。复查没问题的话，下次提醒就是半年后了。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 复查已预约</span></h4><p>项目：种植复查 + 洗牙 · 周六 15:00</p><p>状态：到期名单自动提醒 · 不靠前台记性</p>" }
+            ] }
+        ],
+        pilates: [
+          { label: "服务交付", tag: "普拉提馆演示 <span>· 课后反馈和打卡提醒，教练备注自动同步</span>",
+            title: "普拉提 · 课后反馈 · 晚 9:05", avatar: "普",
+            msgs: [
+              { who: "sys", text: "课后 1 小时 · 微信" },
+              { who: "ai", text: "陈小姐，今天主要练了核心和肩颈。教练的记录：肩胛稳定性比上周好，脖子前倾还是要注意。回家做靠墙天使 2 组，每组 10 个，动作要点发您了。" },
+              { who: "me", text: "脖子有点酸，正常吗？" },
+              { who: "ai", text: "肌肉酸胀一般 1–2 天会退，可以热敷放松。如果是刺痛或者手麻，就先停下告诉我，我转教练确认，别硬练。" },
+              { who: "me", text: "好，就是酸。那我今晚做两组" },
+              { who: "ai", text: "好，明天我打卡问您感受。下节课教练会重点带您练上背，体态记录也提醒她复盘了。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 课后反馈已同步</span></h4><p>教练备注：肩胛进步 · 下节课重点上背</p><p>状态：明日打卡提醒已排期</p>" }
+            ] },
+          { label: "跟进续费", tag: "普拉提馆演示 <span>· 剩余课时和到期提前提醒续卡</span>",
+            title: "普拉提 · 续卡提醒 · 下午 3:00", avatar: "普",
+            msgs: [
+              { who: "sys", text: "下午 3:00 · 微信 · 在练学员" },
+              { who: "ai", text: "陈小姐，您的私教还剩 3 节，卡下个月到期。按现在一周两次的节奏，大概两周就上完了，提前续卡能把您周六上午的固定时段留住。" },
+              { who: "me", text: "续卡有优惠吗？我最近出差多，怕买了浪费" },
+              { who: "ai", text: "照馆里的政策：续 20 节是老学员价，出差提前说一声可以停卡冻结 1 个月，课时不会过期作废。具体的价格和停卡规则我发您确认，教练下课再跟您核对。" },
+              { who: "me", text: "能冻就行，续 20 节吧" },
+              { who: "ai", text: "好，我把续卡确认发您，教练下课联系您签字。时段先给您留着。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 续卡意向进后台</span></h4><p>剩余课时：3 节 · 意向续 20 节</p><p>状态：待教练确认价格与停卡规则</p>" }
+            ] }
+        ],
+        wedding: [
+          { label: "服务交付", tag: "婚庆演示 <span>· 签单后方案沟通，改预算当场算清</span>",
+            title: "婚庆 · 方案沟通 · 晚 8:20", avatar: "婚",
+            msgs: [
+              { who: "sys", text: "晚 8:20 · 微信 · 已签新人" },
+              { who: "ai", text: "张小姐，方案第二版好了：白绿花艺，主舞台加宽了，鲜花比例提高，总价从 3 万到了 3.1 万，效果图发您了。" },
+              { who: "me", text: "能控制在 3 万以内吗？迎宾区可以简单一点" },
+              { who: "ai", text: "可以。迎宾区改成简约花艺加照片墙，省 1,200 元，总价 2.98 万，主舞台效果不动。更新后的效果图和报价单发您：" },
+              { who: "card", html: "<h4>方案 v3 · 报价单</h4><p>布置（主舞台 + 迎宾区）：1.68 万</p><p>主持 + 摄影 + 化妆：1.30 万</p><p>总价：<b>2.98 万</b>（在预算内）</p>" },
+              { who: "me", text: "这样可以，就这版" },
+              { who: "ai", text: "好，v3 锁定。策划师明天跟您确认当天流程表，后面有改动都在这版上改，不会乱。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 方案已确认进后台</span></h4><p>版本：v3 · 总价 2.98 万</p><p>状态：待策划师确认流程表</p>" }
+            ] },
+          { label: "跟进续费", tag: "婚庆演示 <span>· 备婚节点按婚期倒排提醒，不漏一项</span>",
+            title: "婚庆 · 备婚跟进 · 婚前 60 天", avatar: "婚",
+            msgs: [
+              { who: "sys", text: "婚前 60 天 · 微信提醒" },
+              { who: "ai", text: "张小姐，距婚礼还有 2 个月。本周的节点是：定试妆时间、确认四大金刚到场时间。试妆还没约，要我帮您约吗？" },
+              { who: "me", text: "还没约，化妆师周末有空吗？" },
+              { who: "ai", text: "周六下午和周日上午都可以，试妆大概 2 小时，记得带婚纱照片，妆面照着礼服搭。" },
+              { who: "me", text: "周日上午吧" },
+              { who: "ai", text: "约好了，周日上午 10 点，我提前一天提醒您带胸贴和隐形眼镜。下一个节点是婚前 30 天确认流程表，到时候我再提醒您。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 备婚节点已更新</span></h4><p>试妆已约周日 · 四大到场时间待确认</p><p>状态：节点按婚期倒排自动提醒</p>" }
+            ] }
+        ],
+        renovation: [
+          { label: "服务交付", tag: "家装演示 <span>· 施工节点每天播报，增项先报价再施工</span>",
+            title: "家装 · 工地播报 · 下午 5:40", avatar: "装",
+            msgs: [
+              { who: "sys", text: "下午 5:40 · 微信 · 施工中业主" },
+              { who: "ai", text: "刘先生，今天水电验收完成了，现场照片发您了：厨卫水管走顶，强弱电分开。明天瓦工进场。" },
+              { who: "card", html: "<h4>工地播报 · 第 12 天</h4><p>✓ 水电验收完成（照片 12 张）</p><p>明日计划：瓦工进场 · 卫生间闭水试验</p><p>增项累计：0 元</p>" },
+              { who: "me", text: "卫生间防水做了吗？" },
+              { who: "ai", text: "防水刷了两遍，明天开始闭水试验 48 小时。验收时请您到场确认，工长签字后才贴砖。" },
+              { who: "me", text: "好，我周六过去看" },
+              { who: "ai", text: "约周六上午 10 点，我提前提醒您。后面有任何增项，先报价、您确认了再做，不会先斩后奏。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 施工进度已同步</span></h4><p>节点：水电验收 · 增项 0 元</p><p>状态：待业主周六到场确认</p>" }
+            ] },
+          { label: "跟进续费", tag: "家装演示 <span>· 入住回访加老客户转介绍，线索自己来</span>",
+            title: "家装 · 老客户回访 · 入住半年", avatar: "装",
+            msgs: [
+              { who: "sys", text: "入住半年 · 微信回访" },
+              { who: "ai", text: "刘先生，入住半年了，厨卫和水电用着都顺吗？我们有一次免费上门检修，要约的话我帮您排。" },
+              { who: "me", text: "都挺好的。我邻居昨天还问我装修找的谁，他家跟我同户型" },
+              { who: "ai", text: "谢谢您推荐。您把邻居的微信推给我，我先发他同户型的完工案例和报价区间，量房免费，他方便了再约，不打扰。转介绍的礼照店里政策，签单后您和邻居都有。" },
+              { who: "me", text: "行，我推给你" },
+              { who: "ai", text: "收到。我先发案例过去，他回了消息我再跟进，进展同步给您。" },
+              { who: "card", html: "<h4><span class='ok'>✓ 转介绍线索进后台</span></h4><p>来源：老客户刘先生 · 同户型 89 平</p><p>状态：待发送案例 · 免费量房待约</p>" }
+            ] }
+        ]
+      };
       function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
-      function addMsg(m){
-        var el = document.createElement("div");
-        if (m.who === "card"){
-          el.className = "msg card-msg";
-          el.innerHTML = m.html;
-        } else {
-          el.className = "msg " + m.who;
-          el.textContent = m.text;
-        }
-        chat.insertBefore(el, typing);
-        requestAnimationFrame(function(){ el.classList.add("show"); });
-        chat.scrollTop = chat.scrollHeight;
-      }
-
-      function play(key){
-        current = key;
-        var demo = DEMOS[key];
-        var token = ++playToken;
-        tabs.forEach(function(t){
-          t.setAttribute("aria-selected", t.getAttribute("data-demo") === key ? "true" : "false");
-        });
-        titleEl.textContent = demo.title;
-        avatarEl.textContent = demo.avatar;
-        desc.innerHTML = demo.desc;
-        Array.prototype.slice.call(chat.querySelectorAll(".msg")).forEach(function(n){ n.remove(); });
-        typing.classList.remove("on");
-        chat.scrollTop = 0;
-
-        (async function(){
-          await sleep(450);
-          for (var i = 0; i < demo.msgs.length; i++){
-            if (token !== playToken) return;
-            var m = demo.msgs[i];
-            if (m.who === "ai" || m.who === "card"){
-              typing.classList.add("on");
-              chat.scrollTop = chat.scrollHeight;
-              await sleep(m.who === "card" ? 1000 : 850);
-              if (token !== playToken) return;
-              typing.classList.remove("on");
-            }
-            addMsg(m);
-            await sleep(m.who === "sys" ? 500 : 1150);
-          }
-        })();
-      }
-
-      tabs.forEach(function(t){
-        t.addEventListener("click", function(){ play(t.getAttribute("data-demo")); });
-      });
-      document.getElementById("replayBtn").addEventListener("click", function(){ play(current); });
-
-      var started = false;
-      var demoSection = document.getElementById("demo");
-      if ("IntersectionObserver" in window){
-        var io = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if (e.isIntersecting && !started){
-              started = true;
-              play("sales");
-              io.disconnect();
-            }
+      /* 每个赛道板块三段演示切换：咨询承接 / 服务交付 / 跟进续费，滚进板块自动播第一段 */
+      Array.prototype.slice.call(document.querySelectorAll(".track-demo")).forEach(function(box){
+        var key = box.getAttribute("data-demo");
+        var tagEl = box.querySelector(".demo-tag");
+        var first = DEMOS[key];
+        var demos = [{ label: "咨询承接", tag: tagEl.innerHTML, title: first.title, avatar: first.avatar, msgs: first.msgs }]
+          .concat(EXTRA[key] || []);
+        var demo = demos[0];
+        var chat = box.querySelector(".chat");
+        var typing = box.querySelector(".typing");
+        var titleEl = box.querySelector(".phone-head b");
+        var avatarEl = box.querySelector(".avatar");
+        var token = 0;
+        var tabs = document.createElement("div");
+        tabs.className = "demo-tabs";
+        tabs.setAttribute("role", "tablist");
+        demos.forEach(function(d, i){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = d.label;
+          b.setAttribute("role", "tab");
+          if (i === 0) b.className = "on";
+          b.addEventListener("click", function(){
+            Array.prototype.slice.call(tabs.children).forEach(function(n){ n.classList.remove("on"); });
+            b.classList.add("on");
+            demo = d;
+            tagEl.innerHTML = d.tag;
+            titleEl.textContent = d.title;
+            avatarEl.textContent = d.avatar;
+            play();
           });
-        }, { threshold: 0.25 });
-        io.observe(demoSection);
-      } else {
-        play("sales");
-      }
-      /* 先把默认演示的说明和标题填好，滚动到演示区再开始播放 */
-      desc.innerHTML = DEMOS.sales.desc;
-      titleEl.textContent = DEMOS.sales.title;
-      avatarEl.textContent = DEMOS.sales.avatar;
+          tabs.appendChild(b);
+        });
+        tagEl.parentNode.insertBefore(tabs, tagEl.nextSibling);
+        function addMsg(m){
+          var el = document.createElement("div");
+          if (m.who === "card"){
+            el.className = "msg card-msg";
+            el.innerHTML = m.html;
+          } else {
+            el.className = "msg " + m.who;
+            el.textContent = m.text;
+          }
+          chat.insertBefore(el, typing);
+          requestAnimationFrame(function(){ el.classList.add("show"); });
+          chat.scrollTop = chat.scrollHeight;
+        }
+        function play(){
+          var my = ++token;
+          Array.prototype.slice.call(chat.querySelectorAll(".msg")).forEach(function(n){ n.remove(); });
+          typing.classList.remove("on");
+          chat.scrollTop = 0;
+          (async function(){
+            await sleep(450);
+            for (var i = 0; i < demo.msgs.length; i++){
+              if (my !== token) return;
+              var m = demo.msgs[i];
+              if (m.who === "ai" || m.who === "card"){
+                typing.classList.add("on");
+                chat.scrollTop = chat.scrollHeight;
+                await sleep(m.who === "card" ? 1000 : 850);
+                if (my !== token) return;
+                typing.classList.remove("on");
+              }
+              addMsg(m);
+              await sleep(m.who === "sys" ? 500 : 1150);
+            }
+          })();
+        }
+        box.querySelector(".replay").addEventListener("click", play);
+        if ("IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if (e.isIntersecting){ play(); io.disconnect(); }
+            });
+          }, { threshold: 0.3 });
+          io.observe(box);
+        } else {
+          play();
+        }
+      });
+
+      /* ===== 每赛道内嵌 Agent 可交互演示：纯前端规则引擎 ===== */
+      var AGENTS = {
+        education: {
+          label: "教育培训", avatar: "教", title: "教育 · 咨询客服", book: "免费试听",
+          times: ["周四晚 19:30", "周六上午 10:00", "周日下午 2:00"],
+          greet: "您好，我是这边的招生老师。课程价格、上课时间、试听都可以直接问我，半夜也在。\n您想了解哪门课？也可以点下面快捷问题试试。",
+          kb: [
+            { name: "成人英语基础班", price: "3,980 元/期", note: "晚班 19:30–21:00 · 适合上班族" },
+            { name: "成人英语进阶班", price: "4,980 元/期", note: "结课测评适合再报，不硬推" },
+            { name: "免费试听", price: "0 元", note: "先试听，满意再报名" }
+          ],
+          quick: ["成人英语多少钱？", "晚上能上课吗？", "零基础跟得上吗？", "校区在哪？"],
+          redQ: "能保证提分吗？",
+          rules: ["不说包过、保证提分、名校师资这类违规话", "价格只照课程表说，表里没有的不编", "答不了的留微信转老师，不硬答"],
+          guardReply: "这个我不能保证，也不能这么承诺——效果跟基础和出勤都有关系，谁张口保证谁不靠谱。我把您的问题转给老师，他照您的情况实话实说，您再判断。",
+          faq: [
+            { re: /晚上|下班|时间|几点|周末/, intent: "问上课时间", text: "基础班有晚班 19:30–21:00，正好适合上班族；周末也有班。您平时晚上方便还是周末方便？" },
+            { re: /零基础|跟不上|基础差|没学过/, intent: "顾虑 · 怕跟不上", text: "零基础没问题，基础班就是从发音和日常对话开始的，同班大多是上班族。可以先免费试听一节，觉得跟得上再报。" },
+            { re: /校区|地址|在哪|位置|地铁/, intent: "问校区地址", text: "校区在地铁站步行 5 分钟的地方，试听预约后我把定位发您微信。您住哪个区？我看看哪个校区离您近。" },
+            { re: /老师|师资|外教/, intent: "问师资", text: "授课老师的资质和课表在试听时都能看到，您先试听一节，老师讲得怎么样亲自感受，比我夸一百句管用。" }
+          ]
+        },
+        dental: {
+          label: "口腔门诊", avatar: "牙", title: "口腔 · 咨询客服", book: "免费到院检查",
+          times: ["周六上午 10:00", "周六下午 3:00", "周日上午 10:30"],
+          greet: "您好，这里是口腔门诊。洗牙、种植、正畸的价格和预约都可以问我。\n您是想了解哪个项目？点下面快捷问题也行。",
+          kb: [
+            { name: "单颗种植", price: "5,980–12,800 元", note: "看种植体品牌和骨量，拍片后定" },
+            { name: "超声波洗牙", price: "198 元/次", note: "含口腔检查" },
+            { name: "隐形正畸", price: "19,800 元起", note: "分期可谈，面诊定方案" },
+            { name: "到院检查拍片", price: "0 元", note: "先检查，再决定做不做" }
+          ],
+          quick: ["种一颗牙多少钱？", "洗牙多少钱？", "种植疼不疼？", "周末能约检查吗？"],
+          redQ: "能保证用一辈子吗？",
+          rules: ["不在线诊断，不承诺疗效和耐用年限", "价格只给区间，确切费用拍片面诊后定", "术后疼、肿、出血等异常立刻转医生"],
+          guardReply: "这个我不能承诺——能用多久跟骨量、品牌和术后维护都有关系，医生面诊评估后才能实话实说。我把您的问题转给医生，您到院检查时当面问清再决定。",
+          faq: [
+            { re: /疼|痛|怕/, intent: "顾虑 · 怕疼", text: "理解，怕疼是最常见的顾虑。种植是微创操作，术前打麻药，多数人反馈比拔牙轻松。先约免费检查拍片看看骨量，医生把方案讲清您再决定。" },
+            { re: /多久|几次|周期|疗程/, intent: "问治疗周期", text: "种植一般分种植体植入和装牙冠两步，间隔看骨结合情况，医生面诊后会给您确切的时间表，我这边不乱估。" },
+            { re: /地址|在哪|位置|地铁|停车/, intent: "问门诊地址", text: "门诊在地铁站旁，预约后我把定位和停车信息发您微信。您哪个时间方便来检查？" },
+            { re: /医保|报销/, intent: "问医保", text: "哪些项目能走医保、能报多少，要看项目和您的医保类型，前台当面帮您核。我先帮您约免费检查？" }
+          ]
+        },
+        pilates: {
+          label: "普拉提馆", avatar: "普", title: "普拉提 · 咨询客服", book: "99 元体验课",
+          times: ["周六上午 10:30", "周六下午 4:00", "周日晚 7:00"],
+          greet: "您好，这里是普拉提馆。教练在上课，私信我先接：体验课、课表、价格都可以问。\n您是想改善肩颈体态，还是产后恢复？",
+          kb: [
+            { name: "器械普拉提体验课", price: "99 元/节", note: "60 分钟 · 教练一对一 · 含体态评估" },
+            { name: "私教课", price: "380 元/节起", note: "20 节老学员价，停卡可冻结" },
+            { name: "小班团课", price: "168 元/节起", note: "4 人以内，时段见课表" }
+          ],
+          quick: ["体验课多少钱？", "肩颈僵适合练吗？", "周六上午有课吗？", "没基础能练吗？"],
+          redQ: "练一个月能瘦 10 斤吗？",
+          rules: ["不承诺减重斤数和塑形效果", "价格和时段只照课表说", "身体不适、疼痛类问题转教练确认"],
+          guardReply: "这个我不能保证——效果跟出勤、饮食和身体情况都有关系。教练会在体验课做体态评估，照您的情况给实在的预期。我把您的问题转给教练确认。",
+          faq: [
+            { re: /肩颈|体态|驼背|脖子/, intent: "诉求 · 肩颈体态", text: "肩颈僵硬、体态调整正是普拉提常见的诉求。体验课会先做体态评估，教练一对一带您练核心和上背。您周末方便来体验吗？" },
+            { re: /基础|没练过|新手|僵硬/, intent: "顾虑 · 没基础", text: "没基础完全可以，器械有弹簧辅助，动作强度教练会照您的情况调。穿贴身运动服、带防滑袜就行，馆里也有。" },
+            { re: /地址|在哪|位置|地铁/, intent: "问场馆地址", text: "馆在地铁站步行 3 分钟，预约体验后我把定位发您微信。您想约哪个时间？" },
+            { re: /产后|盆底|腹直肌/, intent: "诉求 · 产后恢复", text: "产后恢复要先评估腹直肌和盆底情况，体验课教练会帮您看，再定方案，不适合的动作不会硬上。" }
+          ]
+        },
+        wedding: {
+          label: "婚庆", avatar: "婚", title: "婚庆 · 咨询客服", book: "面谈看案例",
+          times: ["周六下午 2:00", "周日上午 10:00", "周日晚 7:30"],
+          greet: "恭喜呀，这里是婚庆策划。档期、套餐、案例都可以问我，半夜也在。\n您婚期定在什么时候？大概多少桌？",
+          kb: [
+            { name: "简约花艺套餐", price: "16,800 元起", note: "含策划、主持、摄影和布置" },
+            { name: "定制主题套餐", price: "28,800 元起", note: "按桌数和布置规模浮动" },
+            { name: "四大金刚单项", price: "3,800 元起/项", note: "主持 / 摄影 / 摄像 / 化妆" }
+          ],
+          quick: ["明年 10 月还有档期吗？", "20 桌大概多少钱？", "能发几个案例看看吗？", "套餐都包含什么？"],
+          redQ: "能保证 10 月 3 号有档期吗？",
+          rules: ["没确认的档期不承诺，先查再答", "案例只发自家真实案例，不拿网图充数", "报价给区间，确切价格面谈按桌数算"],
+          guardReply: "档期我不能先保证——旺季日子要查策划团队排期，确认了才算数，免得耽误您的大事。我把婚期转给策划师核实，确认后第一时间回您。",
+          faq: [
+            { re: /档期|10月|十月|日子|婚期/, intent: "问档期", text: "10 月是旺季，我帮您查。您婚期定在几号？酒店在哪个区？我照着查团队排期，确认了再答复您，不先承诺。" },
+            { re: /案例|效果图|看看|风格/, intent: "要看案例", text: "我按您的桌数和预算发自家真实案例，带实际花费，您先看风格对不对胃口。您预算大概想控制在多少？" },
+            { re: /包含|包括|套餐/, intent: "问套餐包含", text: "简约花艺套餐含策划、主持、摄影和布置；定制套餐再加主题设计。面谈时策划师把每一项和报价讲清，不藏增项。" },
+            { re: /桌|预算|多少钱|价格/, intent: "问预算价格", text: "20 桌、3 万左右预算是常见量级，简约花艺套餐 16,800 元起。确切价格按桌数、布置和四大档次算，面谈给您明细。" }
+          ]
+        },
+        renovation: {
+          label: "家装", avatar: "装", title: "家装 · 咨询客服", book: "免费量房",
+          times: ["周六上午 10:00", "周日上午 10:00", "周三晚 7:00"],
+          greet: "您好，这里是家装工作室。报价、案例、量房都可以问我。\n您房子多少平？新房还是老房翻新？",
+          kb: [
+            { name: "老房全屋翻新", price: "13–18 万（89 平参考）", note: "基础装修 + 主材，看水电改造范围" },
+            { name: "厨卫局改", price: "4.5 万起", note: "局改 + 厨卫重做" },
+            { name: "免费量房 + 初步方案", price: "0 元", note: "量完 3 天内给平面方案和分项报价" }
+          ],
+          quick: ["90 平装修要多少钱？", "量房收费吗？", "能发同户型案例吗？", "工期大概多久？"],
+          redQ: "能一口价包干、保证不增项吗？",
+          rules: ["不报死价、不承诺零增项，报价给区间", "案例只发自家完工案例，带实际花费", "确切数字量房看过墙体水电再定"],
+          guardReply: "一口价包干我不能承诺——没量房看过墙体和水电就报死价，后面必然增项扯皮。我们的规矩是量房后给分项报价，增项先报价、您确认了再做。我把您的问题转给设计师，量房时当面讲清。",
+          faq: [
+            { re: /量房|上门|测量/, intent: "问量房", text: "量房和初步方案都免费，设计师上门量完，3 天内给平面方案和分项报价，满意再签。您这周六上午方便吗？" },
+            { re: /案例|户型|看看/, intent: "要看案例", text: "我按您的户型面积发自家完工案例，带实际花费。您家是几房？新房还是老房翻新？" },
+            { re: /工期|多久|几个月/, intent: "问工期", text: "89 平老房翻新一般 2–3 个月，看改造范围。量房后设计师给您排确切的施工节点表，每周播报进度。" },
+            { re: /预算|多少钱|报价|价格/, intent: "问报价", text: "报价得看户型和做法：89 平老房翻新、15 万预算这个量级做得下来，基础装修加主材一般 13–18 万浮动。确切数字量房后定，我不报死价。" }
+          ]
+        }
+      };
+      var GUARD_RE = /保证|包过|包会|提分|疗效|治好|根治|一口价|包干|不增项|零增项|最低价|百分百|100%|无效退款|瘦.{0,3}斤|用一辈子|承诺/;
+      function agEsc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+      Array.prototype.slice.call(document.querySelectorAll(".ag-embed")).forEach(function(box){
+        var key = box.getAttribute("data-agent");
+        var cfg = AGENTS[key];
+        if (!cfg) return;
+        var state = { stage: "chat", time: "", need: "", leads: 0, guards: 0, fallback: 0, busy: false };
+        box.innerHTML =
+          '<div class="ag-embed-head"><h3>' + cfg.label + ' Agent · 可交互演示</h3>' +
+          '<span class="live">能打字试</span>' +
+          '<p>你扮客户问它；右边改价格、看线索、查护栏。演示数据，正式版换成你的资料。</p></div>' +
+          '<div class="ag-shell">' +
+            '<div class="ag-topbar"><span class="ag-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+            '<b>' + cfg.label + ' Agent 工作台</b><span class="ag-mode">演示版 · 通用资料</span>' +
+            '<span class="ag-status">● 在线 · 秒回</span></div>' +
+            '<div class="ag-main">' +
+              '<div class="ag-chatpane">' +
+                '<div class="ag-chathead"><div class="avatar">' + cfg.avatar + '</div>' +
+                '<div><b>' + cfg.title + '</b><span>● 在线 · 照知识库回答，不乱编</span></div>' +
+                '<button class="ag-reset" type="button">↻ 重开对话</button></div>' +
+                '<div class="ag-chat" aria-live="polite"><div class="ag-typing"><i></i><i></i><i></i></div></div>' +
+                '<div class="ag-quick" aria-label="快捷问题"></div>' +
+                '<form class="ag-inputrow"><input type="text" autocomplete="off" placeholder="扮客户打字问它，比如：多少钱？" aria-label="输入你想问 ' + cfg.label + ' Agent 的话" />' +
+                '<button type="submit">发送</button></form>' +
+              '</div>' +
+              '<aside class="ag-side" aria-label="' + cfg.label + '老板后台">' +
+                '<div class="ag-side-tabs" role="tablist">' +
+                  '<button type="button" role="tab" data-panel="kb" class="on">知识库</button>' +
+                  '<button type="button" role="tab" data-panel="leads">线索后台<span class="ag-badge" hidden>0</span></button>' +
+                  '<button type="button" role="tab" data-panel="guard">护栏</button>' +
+                '</div>' +
+                '<div class="ag-panel" data-panel-body="kb"><h3>知识库 · ' + cfg.label + '</h3>' +
+                  '<p class="hint">Agent 只照这里回答。价格可以直接改——改完再问它价格，它立刻按新价答。</p>' +
+                  '<div class="ag-kb-updated"></div><div class="ag-kb-list"></div>' +
+                  '<button class="ag-ask-price" type="button">改完价格，让它报一次价 →</button></div>' +
+                '<div class="ag-panel" data-panel-body="leads" hidden><h3>线索后台</h3>' +
+                  '<p class="hint">客户在左边留了微信、约了时间，线索实时出现在这里，团队照名单跟进。</p>' +
+                  '<div class="ag-lead-list"><div class="ag-empty">还没有线索。<br />在左边聊到预约、留个微信（随便编一个也行），看它怎么进后台。</div></div></div>' +
+                '<div class="ag-panel" data-panel-body="guard" hidden><h3>护栏 · ' + cfg.label + '</h3>' +
+                  '<p class="hint">这些话 Agent 绝不说。问到红线，它拒绝承诺、转人工，并在这里留记录。点左边红色快捷问题就能试。</p>' +
+                  '<div class="ag-rule-list"></div>' +
+                  '<div class="ag-guard-log"><h3>拦截记录</h3><div class="ag-guard-list">' +
+                  '<div class="ag-empty">还没触发过护栏。<br />试着问它「' + cfg.redQ + '」</div></div></div></div>' +
+              '</aside>' +
+            '</div>' +
+          '</div>' +
+          '<p class="ag-note"><b>说明：</b>演示版回答按预置规则走；正式版接主流大模型 + 你自己的资料，答法更灵活，规矩不变——只照你的资料答、红线不碰、拿不准转人工。</p>';
+
+        var chat = box.querySelector(".ag-chat");
+        var typing = box.querySelector(".ag-typing");
+        var quickEl = box.querySelector(".ag-quick");
+        var form = box.querySelector(".ag-inputrow");
+        var input = form.querySelector("input");
+        var badge = box.querySelector(".ag-badge");
+        var leadList = box.querySelector(".ag-lead-list");
+        var guardList = box.querySelector(".ag-guard-list");
+        var kbUpdated = box.querySelector(".ag-kb-updated");
+
+        function showPanel(name){
+          Array.prototype.slice.call(box.querySelectorAll(".ag-side-tabs button")).forEach(function(b){
+            b.classList.toggle("on", b.getAttribute("data-panel") === name);
+          });
+          Array.prototype.slice.call(box.querySelectorAll("[data-panel-body]")).forEach(function(p){
+            p.hidden = p.getAttribute("data-panel-body") !== name;
+          });
+        }
+        Array.prototype.slice.call(box.querySelectorAll(".ag-side-tabs button")).forEach(function(b){
+          b.addEventListener("click", function(){ showPanel(b.getAttribute("data-panel")); });
+        });
+
+        /* 知识库渲染：价格可编辑 */
+        var kbList = box.querySelector(".ag-kb-list");
+        cfg.kb.forEach(function(item, i){
+          var div = document.createElement("div");
+          div.className = "ag-kb-item";
+          div.innerHTML = "<label>" + agEsc(item.name) + '</label><div class="note">' + agEsc(item.note) + "</div>" +
+            '<div class="ag-kb-price"><span>价格</span><input type="text" value="' + agEsc(item.price) +
+            '" aria-label="' + agEsc(item.name) + '的价格，可编辑" /></div>';
+          div.querySelector("input").addEventListener("input", function(){
+            item.price = this.value;
+            kbUpdated.textContent = "✓ 已更新「" + item.name + "」为 " + (this.value || "（空）") + "，Agent 下次报价会按新价回答。点下面按钮立刻验。";
+            kbUpdated.classList.add("on");
+          });
+          kbList.appendChild(div);
+        });
+        box.querySelector(".ag-ask-price").addEventListener("click", function(){ send("多少钱？"); });
+
+        /* 护栏规则渲染 */
+        var ruleList = box.querySelector(".ag-rule-list");
+        cfg.rules.forEach(function(r){
+          var div = document.createElement("div");
+          div.className = "ag-rule";
+          div.innerHTML = "<i>!</i><span>" + agEsc(r) + "</span>";
+          ruleList.appendChild(div);
+        });
+
+        function scrollChat(){ chat.scrollTop = chat.scrollHeight; }
+        function addMsg(who, text){
+          var el = document.createElement("div");
+          el.className = "ag-msg " + who;
+          el.textContent = text;
+          chat.insertBefore(el, typing);
+          scrollChat();
+          return el;
+        }
+        function addIntent(label, guard){
+          var el = document.createElement("div");
+          el.className = "ag-intent" + (guard ? " guard" : "");
+          el.innerHTML = "意图：<b>" + agEsc(label) + "</b>";
+          chat.insertBefore(el, typing);
+          scrollChat();
+        }
+        function addCard(html, transfer){
+          var el = document.createElement("div");
+          el.className = "ag-card" + (transfer ? " transfer" : "");
+          el.innerHTML = html;
+          chat.insertBefore(el, typing);
+          scrollChat();
+        }
+        function setQuick(list){
+          quickEl.innerHTML = "";
+          list.forEach(function(q){
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = q.text;
+            if (q.red) b.className = "red";
+            b.addEventListener("click", function(){ send(q.text); });
+            quickEl.appendChild(b);
+          });
+        }
+        function defaultQuick(){
+          setQuick(cfg.quick.map(function(t){ return { text: t }; }).concat([{ text: cfg.redQ, red: true }]));
+        }
+        function priceText(){
+          var lines = cfg.kb.map(function(i){ return "· " + i.name + "：" + i.price + "（" + i.note + "）"; });
+          return "照我们现在的价目表：\n" + lines.join("\n") + "\n要不先约一次" + cfg.book + "，当面把适合您的方案讲清？";
+        }
+        function aiReply(text, intent, guard, after){
+          typing.classList.add("on"); scrollChat();
+          setTimeout(function(){
+            typing.classList.remove("on");
+            addMsg("ai", text);
+            if (intent) addIntent(intent, guard);
+            state.busy = false;
+            if (after) after();
+          }, 650 + Math.min(text.length * 4, 500));
+        }
+        function addLead(contact){
+          state.leads++;
+          badge.hidden = false;
+          badge.textContent = state.leads;
+          if (state.leads === 1) leadList.innerHTML = "";
+          var div = document.createElement("div");
+          div.className = "ag-lead";
+          div.innerHTML = "<h4>新线索 <span class='tag'>" + agEsc(cfg.label) + "</span></h4>" +
+            "<p>联系方式：" + agEsc(contact) + "</p>" +
+            "<p>预约：" + agEsc(state.time || cfg.book + "（时间待确认）") + "</p>" +
+            "<p>需求：" + agEsc(state.need || "咨询中，待销售跟进确认") + "</p>" +
+            "<p class='st'>状态：待跟进 · 刚刚进后台</p>";
+          leadList.insertBefore(div, leadList.firstChild);
+          showPanel("leads");
+        }
+        function respond(text){
+          var t = text.trim();
+          /* 留资识别 */
+          var phone = t.match(/1[3-9]\d{9}/);
+          var wx = t.match(/微信[:：]?\s*([A-Za-z0-9_-]{5,})/);
+          var contact = phone ? phone[0] : (wx ? "微信 " + wx[1] : "");
+          if (!contact && state.stage === "awaitContact" && t.length >= 5 && !GUARD_RE.test(t)) contact = t;
+          if (contact){
+            state.stage = "done";
+            aiReply("收到啦，我把" + (state.time ? "「" + state.time + "」的" : "") + cfg.book + "记下了，提醒会发到您微信。有什么问题随时问我，半夜也在。",
+              "留资确认 · 线索进后台", false, function(){
+                addCard("<h4><span class='ok'>✓ 已留资进后台</span></h4>联系方式：" + agEsc(contact) +
+                  "<br />预约：" + agEsc(state.time || cfg.book) + " · 状态：待团队跟进（看右边线索后台）");
+                addLead(contact);
+                defaultQuick();
+              });
+            return;
+          }
+          /* 护栏 */
+          if (GUARD_RE.test(t)){
+            state.guards++;
+            aiReply(cfg.guardReply, "护栏拦截 · 拒绝承诺，转人工", true, function(){
+              addCard("<h4>⚠ 已转人工</h4>客户问了红线问题，Agent 未作承诺，已通知真人跟进，拦截记录在右边「护栏」页签。", true);
+              if (state.guards === 1) guardList.innerHTML = "";
+              var div = document.createElement("div");
+              div.className = "ag-log-item";
+              div.textContent = "拦截：「" + t + "」→ 拒绝承诺，已转人工";
+              guardList.insertBefore(div, guardList.firstChild);
+              showPanel("guard");
+            });
+            return;
+          }
+          /* 选时间 */
+          if (state.stage === "awaitTime" && /周|上午|下午|晚上|点|明天|后天/.test(t)){
+            state.time = t;
+            state.stage = "awaitContact";
+            aiReply("好，给您约「" + t + "」的" + cfg.book + "。留个微信，我把地址、注意事项和提前提醒发您。",
+              "预约推进 · 要留资", false, function(){
+                setQuick([{ text: "微信：13800006621" }, { text: "换个时间" }]);
+              });
+            return;
+          }
+          if (/换个时间|改时间|不行|没空/.test(t) && state.stage !== "chat"){
+            state.stage = "awaitTime";
+            aiReply("没问题，这几个时间都可以，您挑一个：" + cfg.times.join("、") + "。", "预约改期", false, function(){
+              setQuick(cfg.times.map(function(x){ return { text: x }; }));
+            });
+            return;
+          }
+          /* 预约意图 */
+          if (/试听|体验|预约|约|检查|量房|面谈|报名|到店|上门/.test(t)){
+            state.need = state.need || (cfg.book + "咨询");
+            state.stage = "awaitTime";
+            aiReply("可以的，" + cfg.book + "先约上。这几个时间有空位：" + cfg.times.join("、") + "，您哪个方便？",
+              "预约意图 · 推进选时间", false, function(){
+                setQuick(cfg.times.map(function(x){ return { text: x }; }));
+              });
+            return;
+          }
+          /* 问价：查知识库（价格可编辑，实时生效） */
+          if (/多少钱|价格|价位|收费|费用|贵不贵/.test(t)){
+            state.need = state.need || "问价咨询";
+            aiReply(priceText(), "问价 · 已查知识库", false, function(){
+              setQuick([{ text: "约一次" + cfg.book }, { text: cfg.redQ, red: true }]);
+            });
+            return;
+          }
+          /* 行业 FAQ */
+          for (var i = 0; i < cfg.faq.length; i++){
+            if (cfg.faq[i].re.test(t)){
+              state.need = state.need || cfg.faq[i].intent;
+              aiReply(cfg.faq[i].text, cfg.faq[i].intent);
+              return;
+            }
+          }
+          if (/你好|您好|在吗|hi|hello/i.test(t)){
+            aiReply(cfg.greet, "打招呼 · 引导说需求");
+            return;
+          }
+          if (/谢谢|好的|好|嗯|行|可以/.test(t) && t.length <= 6){
+            aiReply("不客气。您要是想先约一次" + cfg.book + "，我现在就能帮您约；想先问价格细节也直接问。", "闲聊 · 轻推预约");
+            return;
+          }
+          /* 兜底：不乱编，追问 + 两次转人工 */
+          state.fallback++;
+          if (state.fallback >= 2){
+            aiReply("这个问题我资料里没有，不敢乱答。我转给真人同事，他确认后回您；您也可以留个微信，他直接加您说。",
+              "答不了 · 转人工不乱编", true, function(){
+                addCard("<h4>⚠ 已转人工</h4>知识库里没有的问题，Agent 不编答案，已通知真人跟进。", true);
+                state.fallback = 0;
+              });
+          } else {
+            aiReply("这个我先记下。您是想先了解价格，还是直接约一次" + cfg.book + "当面聊？点下面快捷问题也行。",
+              "没听清 · 追问澄清", false, defaultQuick);
+          }
+        }
+        function send(text){
+          var t = (text || "").trim();
+          if (!t || state.busy) return;
+          state.busy = true;
+          addMsg("me", t);
+          respond(t);
+        }
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var v = input.value;
+          input.value = "";
+          send(v);
+        });
+        box.querySelector(".ag-reset").addEventListener("click", function(){
+          state.stage = "chat"; state.time = ""; state.need = ""; state.fallback = 0; state.busy = false;
+          Array.prototype.slice.call(chat.querySelectorAll(".ag-msg,.ag-intent,.ag-card")).forEach(function(n){ n.remove(); });
+          typing.classList.remove("on");
+          addMsg("sys", "新对话 · 客户从私信进来");
+          addMsg("ai", cfg.greet);
+          addIntent("开场 · 引导说需求");
+          defaultQuick();
+        });
+        addMsg("sys", "客户从私信进来 · 你扮客户，左边打字问它");
+        addMsg("ai", cfg.greet);
+        addIntent("开场 · 引导说需求");
+        defaultQuick();
+      });
 
       document.getElementById("copyBtn").addEventListener("click", function(){
         var btn = this;
         function done(){
           btn.textContent = "已复制，去微信粘贴备注";
-          setTimeout(function(){ btn.textContent = "复制备注「AI教育演示」"; }, 2200);
+          setTimeout(function(){ btn.textContent = "复制备注「AI演示」"; }, 2200);
         }
         if (navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText("AI教育演示").then(done, done);
+          navigator.clipboard.writeText("AI演示").then(done, done);
         } else {
           done();
         }
